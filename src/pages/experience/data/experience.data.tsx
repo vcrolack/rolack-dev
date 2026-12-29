@@ -30,7 +30,7 @@ export const EXPERIENCE: CompanyExperience[] = [
     location: "Remote / LATAM",
     roles: [
       {
-        id: "amaris-consultant",
+        id: "amaris-senior",
         title: "Senior Consultant",
         start: "2026-06",
         description: ["As a Senior Consultant, my focus evolved toward the consolidation, maintenance, and scalability of technical solutions, acting as a technical point of contact within the client’s ecosystem, particularly in Frontend development."],
