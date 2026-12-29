@@ -1,6 +1,8 @@
 import React from "react";
 import { StackLogo } from "@components/";
 import { ExperienceData } from "./experienceData";
+import { cx } from "@/utils/cx";
+import styles from "./ExperienceCard.module.css";
 
 interface ExperienceCardProps {
   experience: ExperienceData;
@@ -15,20 +17,20 @@ export const ExperienceCard = React.forwardRef<
     <div
       ref={ref}
       id={`experience-card-${experience.id}`}
-      className={`card card-experience ${isActive ? "active-experience" : ""}`}
+      className={cx(styles.card, isActive && styles.active)}
     >
-      <div className="workplace-image">
+      <div className={styles.workplaceImage}>
         <img src={experience.logo} alt={`${experience.company} logo`} />
       </div>
-      <div className="experience-content">
-        <div className="experience-company">
+      <div className={styles.content}>
+        <div className={styles.company}>
           <p> {experience.company} </p>
         </div>
-        <p className="experience-role">
+        <p>
           {" "}
           <strong>Position</strong> {experience.role}{" "}
         </p>
-        <div className="experience-description">
+        <div>
           <strong>Job description</strong>
           <p> {experience.taskDescription} </p>
         </div>
@@ -42,9 +44,9 @@ export const ExperienceCard = React.forwardRef<
             <strong>Ended in</strong> {experience.endDate}{" "}
           </p>
         )}
-        <div className="container-experience-technologies">
+        <div className={styles.technologiesBlock}>
           <strong>Technologies used</strong>
-          <div className="experience-technologies">
+          <div className={styles.technologies}>
             {experience.technologies.map((tech, index) => (
               <StackLogo width="40px" height="40px" key={index} logo={tech} />
             ))}

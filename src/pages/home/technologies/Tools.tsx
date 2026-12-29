@@ -7,6 +7,7 @@ import {
   XD,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import styles from "./Technologies.module.css";
 
 export const Tools = () => {
   const stack = [
@@ -21,8 +22,8 @@ export const Tools = () => {
   return (
     <>
       <h2>Tools</h2>
-      <div className="container-stack-imgs">
-        <div className="front-end">
+      <div className={styles.row}>
+        <div className={styles.group}>
           {stack.map((tech, index) => (
             <StackLogo key={index} logo={tech.logo} page={tech.page} />
           ))}

@@ -1,0 +1,181 @@
+/* Shared by every component of the experience timeline */
+.timeline {
+  position: relative;
+  max-width: 1121px;
+  margin: 0 auto;
+  display: grid;
+  row-gap: 56px;
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  transform: translateX(-50%);
+  background: var(--color-timeline-line);
+  border-radius: var(--radius-pill);
+}
+
+/* Rows alternate the card between the left and right column */
+.row {
+  display: grid;
+  align-items: center;
+}
+
+.rowLeft {
+  grid-template-columns: minmax(0, 520px) 80px 1fr;
+}
+
+.rowRight {
+  grid-template-columns: 1fr 80px minmax(0, 520px);
+}
+
+.rowLeft > .company {
+  grid-column: 1;
+}
+
+.rowRight > .company {
+  grid-column: 3;
+}
+
+.rowLeft > .node,
+.rowRight > .node {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.node {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 8px color-mix(in oklab, var(--color-accent) 25%, transparent);
+  justify-self: center;
+  align-self: center;
+  z-index: 10;
+}
+
+/* Company card */
+.company {
+  margin: 0;
+  background: var(--color-timeline-card);
+  border: 1px solid var(--color-timeline-card-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.companyHead {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  background: var(--color-timeline-logo-bg);
+}
+
+.companyName {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.companyName a {
+  color: var(--color-timeline-text);
+  text-decoration: none;
+}
+
+.companyName a:hover {
+  color: var(--color-accent);
+}
+
+.location {
+  margin: 2px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Roles */
+.roles {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.role {
+  background: var(--color-timeline-role);
+  border: 1px solid var(--color-timeline-role-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.roleHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.roleTitle {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.dates {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.description {
+  margin: 8px 0 0 18px;
+}
+
+.description p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+/* Technology tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  margin-right: 0.5rem;
+}
+
+.tag img {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border: 1px solid var(--color-timeline-tag-border);
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 900px) {
+  .row,
+  .rowLeft,
+  .rowRight {
+    grid-template-columns: 1fr;
+  }
+
+  .line,
+  .node {
+    display: none;
+  }
+}

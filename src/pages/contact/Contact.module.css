@@ -1,0 +1,103 @@
+.contact {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wrapper {
+  width: 100%;
+  margin-bottom: 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 80%;
+  height: auto;
+  padding: 30px 50px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form {
+  width: 70%;
+  height: 100%;
+}
+
+.inputs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personalInfo {
+  margin-right: 50px;
+}
+
+.errorContainer {
+  height: 20px;
+  margin: 20px 0;
+}
+
+.error {
+  font-weight: bold;
+  color: var(--color-danger);
+}
+
+.recaptcha {
+  transform: scale(0.8);
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.submit {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.feedback {
+  height: 52px;
+}
+
+@media screen and (min-width: 767px) and (max-width: 1023px) {
+  .wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .inputs {
+    display: block;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    padding-left: 0;
+  }
+
+  .inputs {
+    display: block;
+  }
+
+  .submit {
+    display: block;
+  }
+
+  .errorContainer {
+    width: 200px;
+  }
+}

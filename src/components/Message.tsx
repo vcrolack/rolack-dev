@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./Message.module.css";
 
 interface MessageProps {
   msg: string;
@@ -6,15 +7,8 @@ interface MessageProps {
 }
 
 export const Message: React.FC<MessageProps> = ({ msg, fontColor }) => {
-  let styles: React.CSSProperties = {
-    textAlign: "center",
-    color: fontColor,
-    fontWeight: "bold",
-  };
-
   return (
-    <div style={styles}>
-      {/* <p>{msg}</p> */}
+    <div className={styles.message} style={{ color: fontColor }}>
       <p dangerouslySetInnerHTML={{ __html: msg }} />
     </div>
   );

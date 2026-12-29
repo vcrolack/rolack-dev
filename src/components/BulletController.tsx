@@ -6,6 +6,7 @@ import {
   faCircleDot,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import styles from "./BulletController.module.css";
 
 interface BulletControllerProps {
   data: any[];
@@ -42,32 +43,30 @@ export const BulletController: React.FC<BulletControllerProps> = ({
   };
 
   return (
-    <div className="experience-controller">
-      <div className="experience-icon-left">
+    <div className={styles.controller}>
+      <div className={styles.arrow}>
         <FontAwesomeIcon
           size="5x"
           icon={faChevronLeft}
-          color="#91CB00"
           onClick={handlePrev}
         />
       </div>
 
-      <div className="experience-bullet">
+      <div className={styles.bullets}>
         {data.map((experience, index) => (
           <FontAwesomeIcon
             key={experience.id}
             size="2x"
             icon={index === activeCard ? faCircleDot : faCircle}
-            color={index === activeCard ? "#91CB00" : "#1A1A1A"}
+            className={index === activeCard ? styles.active : undefined}
           />
         ))}
       </div>
 
-      <div className="experience-icon-right">
+      <div className={styles.arrow}>
         <FontAwesomeIcon
           size="5x"
           icon={faChevronRight}
-          color="#91CB00"
           onClick={handleNext}
         />
       </div>

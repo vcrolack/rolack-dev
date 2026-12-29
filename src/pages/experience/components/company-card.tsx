@@ -1,17 +1,18 @@
 // src/components/experience/CompanyCard.tsx
 import { CompanyExperience } from "../../../interfaces/company-experience";
 import { RoleItem } from "./role-item";
+import styles from "./Timeline.module.css";
 
 export function CompanyCard({ company }: { company: CompanyExperience }) {
   const { company: companyName, website, location, logoUrl, roles } = company;
   return (
-    <article className="xp__company" aria-label={companyName}>
-      <header className="xp__company-head">
+    <article className={styles.company} aria-label={companyName}>
+      <header className={styles.companyHead}>
         {logoUrl && (
-          <img src={logoUrl} alt={`${name} logo`} className="xp__logo" />
+          <img src={logoUrl} alt={`${name} logo`} className={styles.logo} />
         )}
         <div>
-          <h2 className="xp__company-name">
+          <h2 className={styles.companyName}>
             {website ? (
               <a href={website} target="_blank" rel="noreferrer">
                 {companyName}
@@ -20,11 +21,11 @@ export function CompanyCard({ company }: { company: CompanyExperience }) {
               ""
             )}
           </h2>
-          {location && <p className="xp__location">{location}</p>}
+          {location && <p className={styles.location}>{location}</p>}
         </div>
       </header>
 
-      <ol className="xp__roles" aria-label={`Roles en ${name}`}>
+      <ol className={styles.roles} aria-label={`Roles en ${name}`}>
         {roles
           .slice()
           .sort(

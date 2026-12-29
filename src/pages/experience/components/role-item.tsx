@@ -2,17 +2,18 @@
 import { Role } from "../../../interfaces/role";
 import { DateRange } from "./date-range";
 import { TechTag } from "./tech-tag";
+import styles from "./Timeline.module.css";
 
 export function RoleItem({ role }: { role: Role }) {
   return (
-    <li className="xp__role">
-      <div className="xp__role-head">
-        <h3 className="xp__role-title">{role.title}</h3>
+    <li className={styles.role}>
+      <div className={styles.roleHead}>
+        <h3 className={styles.roleTitle}>{role.title}</h3>
         <DateRange start={role.start} end={role.end} />
       </div>
 
       {role.description?.length > 0 && (
-        <ul className="xp__desc">
+        <ul className={styles.description}>
           {role.description.map((d, i) => (
             <p key={i}>{d}</p>
           ))}
@@ -20,7 +21,7 @@ export function RoleItem({ role }: { role: Role }) {
       )}
 
       {role.stack && role.stack.length > 0 && (
-        <div className="xp__tags">
+        <div className={styles.tags}>
           {role.stack.map((t) => (
             <TechTag key={t} imgTech={t} />
           ))}

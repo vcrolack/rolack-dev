@@ -73,7 +73,7 @@ export const useForm = (
 
           setMessageResponse({
             message: "Message sent successfully",
-            color: "#91CB00",
+            color: "var(--color-accent)",
           });
 
           setTimeout(() => {
@@ -86,7 +86,7 @@ export const useForm = (
           setResponse(true);
           setMessageResponse({
             message: "An error has occurred",
-            color: "#DC3545",
+            color: "var(--color-danger)",
           });
 
           target.reset();

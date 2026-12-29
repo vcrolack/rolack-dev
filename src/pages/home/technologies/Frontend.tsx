@@ -14,6 +14,7 @@ import {
   Swift,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import styles from "./Technologies.module.css";
 import { Stack } from "../../../interfaces/stack";
 
 export const Frontend = () => {
@@ -42,8 +43,8 @@ export const Frontend = () => {
   return (
     <>
       <h2>Front-end</h2>
-      <div className="container-stack-imgs">
-        <div className="front-end">
+      <div className={styles.row}>
+        <div className={styles.group}>
           {stack.map((tech, index) => (
             <StackLogo key={index} logo={tech.logo} page={tech.page} />
           ))}

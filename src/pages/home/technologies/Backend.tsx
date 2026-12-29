@@ -17,6 +17,7 @@ import {
   Gcp,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import styles from "./Technologies.module.css";
 import { Stack } from "../../../interfaces/stack";
 
 export const Backend = () => {
@@ -45,8 +46,8 @@ export const Backend = () => {
   return (
     <>
       <h2>Back-end</h2>
-      <div className="container-stack-imgs">
-        <div className="back-end">
+      <div className={styles.row}>
+        <div className={styles.group}>
           {stack.map((tech, index) => (
             <StackLogo key={index} logo={tech.logo} page={tech.page} />
           ))}

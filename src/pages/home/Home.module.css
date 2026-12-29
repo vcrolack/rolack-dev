@@ -1,0 +1,126 @@
+.cards {
+  width: 100%;
+  max-height: 600px;
+  margin-top: -120px;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  width: 75%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  display: flex;
+}
+
+.photo {
+  width: 50%;
+  height: 100%;
+}
+
+.photo img {
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aboutMe {
+  width: 50%;
+  height: 100%;
+  padding-left: 10px;
+  padding-right: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.info {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.welcome {
+  font-size: 40px;
+  color: var(--color-accent);
+}
+
+.subtitle,
+.subtitle strong {
+  letter-spacing: 5px;
+}
+
+.paragraph {
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.resume {
+  width: 100%;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+@media screen and (min-width: 767px) and (max-width: 1023px) {
+  .cards {
+    max-height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    width: 70%;
+    display: block;
+  }
+
+  .photo {
+    width: 100%;
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-left-radius: 0;
+  }
+
+  .photo img {
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-left-radius: 0;
+  }
+
+  .aboutMe {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .cards {
+    max-height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+    display: block;
+  }
+
+  .photo {
+    width: 100%;
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-left-radius: 0;
+  }
+
+  .photo img {
+    border-top-right-radius: var(--radius-sm);
+    border-bottom-left-radius: 0;
+  }
+
+  .aboutMe {
+    width: 100%;
+    height: auto;
+  }
+}

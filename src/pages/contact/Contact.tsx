@@ -2,9 +2,16 @@ import React, { useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
 import { Form, useForm, useScreenSize, useValidationsForm } from "../../hooks";
-import { Banner, Input, Textarea, Loader, Message } from "@components/";
+import {
+  Banner,
+  Button,
+  Input,
+  Textarea,
+  Loader,
+  Message,
+} from "@components/";
 import { bannerHome } from "@assets/img";
-import { isClickableInput } from "@testing-library/user-event/dist/utils";
+import styles from "./Contact.module.css";
 
 const initialForm: Form = {
   name: "",
@@ -31,27 +38,28 @@ export const Contact = () => {
   const { width } = useScreenSize();
 
   return (
-    <div className="container">
+    <div className="page">
       <Banner image={bannerHome} />
-      <section id="contact">
-        <div className="container-title">
+      <section id="contact" className={styles.contact}>
+        <div className="section-title">
           <h1>
             Do you have a project in mind? <br />{" "}
             <strong>C O N T A C T &nbsp; M E</strong>
           </h1>
         </div>
-        <div className="container-contact">
-          <div className="card-contact">
+        <div className={styles.wrapper}>
+          <div className={styles.card}>
             <form
               ref={sendForm}
               onSubmit={(e: React.FormEvent<HTMLFormElement>) =>
                 handleSubmit(e, sendForm)
               }
               name="contact-form"
+              className={styles.form}
               action=""
             >
-              <div className="inputs">
-                <div className="container-info-contact">
+              <div className={styles.inputs}>
+                <div className={styles.personalInfo}>
                   <Input
                     placeholder="Josh"
                     onChange={handleChange}
@@ -62,8 +70,8 @@ export const Contact = () => {
                     value={form.name}
                     isRequired={true}
                   />
-                  <div className="error-container">
-                    {errors.name && <p className="error">{errors.name}</p>}
+                  <div className={styles.errorContainer}>
+                    {errors.name && <p className={styles.error}>{errors.name}</p>}
                   </div>
                   <Input
                     placeholder="example@example.com"
@@ -75,11 +83,11 @@ export const Contact = () => {
                     value={form.email}
                     isRequired={true}
                   />
-                  <div className="error-container">
-                    {errors.email && <p className="error">{errors.email}</p>}
+                  <div className={styles.errorContainer}>
+                    {errors.email && <p className={styles.error}>{errors.email}</p>}
                   </div>
                 </div>
-                <div className="container-message">
+                <div>
                   {width > 767 && (
                     <Textarea
                       placeholder="Hi, I'm ..."
@@ -106,14 +114,14 @@ export const Contact = () => {
                       isRequired={true}
                     />
                   )}
-                  <div className="error-container">
+                  <div className={styles.errorContainer}>
                     {errors.message && (
-                      <p className="error">{errors.message}</p>
+                      <p className={styles.error}>{errors.message}</p>
                     )}
                   </div>
                 </div>
               </div>
-              <div className="recaptcha-container">
+              <div className={styles.recaptcha}>
                 <ReCAPTCHA
                   sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                   onChange={(token: string | null) =>
@@ -121,22 +129,21 @@ export const Contact = () => {
                   }
                 ></ReCAPTCHA>
               </div>
-              <div className="submit-container">
-                <button
+              <div className={styles.submit}>
+                <Button
                   disabled={loading || !isFormValid() || !isCaptchaValid}
-                  className="btn"
                   type="submit"
                 >
                   Send
-                </button>
+                </Button>
               </div>
             </form>
-            <div className="loader-container">
+            <div className={styles.feedback}>
               {loading && <Loader />}
               {response && (
                 <Message
                   msg={messageResponse?.message ?? "Unexpected error"}
-                  fontColor={messageResponse?.color ?? "#DC3545"}
+                  fontColor={messageResponse?.color ?? "var(--color-danger)"}
                 />
               )}
             </div>

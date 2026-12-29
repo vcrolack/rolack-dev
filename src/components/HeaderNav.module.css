@@ -1,0 +1,158 @@
+.header {
+  width: 85%;
+  height: 135px;
+  position: fixed;
+  margin-bottom: 15px;
+  background-color: var(--color-surface);
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-header);
+  z-index: 1000;
+}
+
+.logo {
+  height: 75px;
+  width: 150px;
+  flex-grow: 2;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Desktop navigation */
+.header nav {
+  flex-grow: 1;
+}
+
+.header nav ul {
+  height: 135px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  list-style: none;
+}
+
+.header li {
+  margin-left: 15px;
+  margin-right: 15px;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.header li a {
+  text-decoration: none;
+  transition: all var(--duration-base);
+}
+
+.header a:hover {
+  color: var(--color-accent);
+}
+
+.activated {
+  color: var(--color-accent);
+}
+
+/* Mobile burger menu */
+.burger {
+  width: 85%;
+  margin-right: 20px;
+  background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-around;
+  cursor: pointer;
+}
+
+.bar {
+  width: 4em;
+  height: 0.5em;
+  margin-bottom: 0.5em;
+  background-color: var(--color-accent);
+  border-radius: 0.5em;
+}
+
+.bar.clicked:nth-child(1) {
+  transform: rotate(45deg) translate(0.75em, 1.25em);
+  transition: ease-out 0.5s;
+}
+
+.bar.clicked:nth-child(2) {
+  transform: scale(0);
+  transition: ease-out 0.5s;
+}
+
+.bar.clicked:nth-child(3) {
+  transform: rotate(135deg) translate(-0.5em, 1em);
+  transition: ease-out 0.5s;
+}
+
+.bar.unclicked {
+  transform: rotate(0) translate(0);
+  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s;
+}
+
+.menu {
+  width: 100%;
+  height: 70vh;
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+}
+
+.menu ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  list-style: none;
+}
+
+.menu ul li {
+  text-align: center;
+  margin: 25px 0;
+}
+
+/* Must come after .menu so they win over its display */
+.hidden {
+  display: none;
+}
+
+.visible {
+  width: 100%;
+  display: inherit;
+}
+
+@media screen and (min-width: 767px) and (max-width: 1023px) {
+  .header {
+    width: inherit;
+  }
+
+  .logo {
+    margin-left: 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    width: 80%;
+  }
+
+  .logo {
+    width: 500px;
+    margin-left: 20px;
+    display: flex;
+    justify-content: center;
+  }
+}

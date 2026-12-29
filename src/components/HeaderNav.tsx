@@ -1,70 +1,47 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "@assets/img/nav-logo/logo-buenoo.svg";
 
 import { useScreenSize } from "@hooks/useScreenSize";
+import { cx } from "@/utils/cx";
+import styles from "./HeaderNav.module.css";
+
+const LINKS = [
+  { to: "/home", label: "Home" },
+  { to: "/experience", label: "Experience" },
+  { to: "/portfolio", label: "Portfolio" },
+  { to: "/contact", label: "Contact" },
+];
+
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  isActive ? styles.activated : "";
 
 export const HeaderNav = () => {
-  const [burgerClass, setBurgerClass] = useState("burger-bar unclicked");
-  const [menuClass, setMenuClass] = useState("menu hidden");
-  const [isMenuClicked, setIsMenuClicked] = useState(false);
-
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { width } = useScreenSize();
 
-  const updateMenu = () => {
-    if (!isMenuClicked) {
-      setBurgerClass("burger-bar clicked");
-      setMenuClass("menu visible");
-    } else {
-      setBurgerClass("burger-bar unclicked");
-      setMenuClass("menu hidden");
-    }
+  const barClass = cx(styles.bar, isMenuOpen ? styles.clicked : styles.unclicked);
 
-    setIsMenuClicked(!isMenuClicked);
-  };
+  const logoBlock = (
+    <div className={styles.logo}>
+      <img src={logo} alt="logo header" />
+    </div>
+  );
 
   return (
-    <header className="header">
+    <header className={styles.header}>
       {width > 767 && (
         <>
-          <div className="logo">
-            <img src={logo} alt="logo header" />
-          </div>
+          {logoBlock}
           <nav>
             <ul>
-              <li>
-                <NavLink
-                  to="/home"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Home
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/experience"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Experience
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/portfolio"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Portfolio
-                </NavLink>
-              </li>
-
-              <li>
-                <NavLink
-                  to="/contact"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Contact
-                </NavLink>
-              </li>
+              {LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <NavLink to={to} className={linkClass}>
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </nav>
         </>
@@ -72,55 +49,30 @@ export const HeaderNav = () => {
 
       {width < 767 && (
         <>
-          <div className="logo">
-            <img src={logo} alt="logo header" />
+          {logoBlock}
+          <div
+            className={styles.burger}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <div className={barClass}></div>
+            <div className={barClass}></div>
+            <div className={barClass}></div>
           </div>
-          <div className="burger-menu" onClick={updateMenu}>
-            <div className={burgerClass}></div>
-            <div className={burgerClass}></div>
-            <div className={burgerClass}></div>
-          </div>
-          <div className={menuClass}>
+          <div
+            className={cx(styles.menu, isMenuOpen ? styles.visible : styles.hidden)}
+          >
             <ul>
               <hr />
-              <li>
-                <NavLink
-                  to="/home"
-                  className={({ isActive }) =>
-                    isActive ? "activated" + burgerClass : ""
-                  }
-                >
-                  Home
-                </NavLink>
-              </li>
-              <hr />
-              <li>
-                <NavLink
-                  to="/experience"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Experience
-                </NavLink>
-              </li>
-              <hr />
-              <li>
-                <NavLink
-                  to="/portfolio"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Portfolio
-                </NavLink>
-              </li>
-              <hr />
-              <li>
-                <NavLink
-                  to="/contact"
-                  className={({ isActive }) => (isActive ? "activated" : "")}
-                >
-                  Contact
-                </NavLink>
-              </li>
-              <hr />
+              {LINKS.map(({ to, label }) => (
+                <Fragment key={to}>
+                  <li>
+                    <NavLink to={to} className={linkClass}>
+                      {label}
+                    </NavLink>
+                  </li>
+                  <hr />
+                </Fragment>
+              ))}
             </ul>
           </div>
         </>

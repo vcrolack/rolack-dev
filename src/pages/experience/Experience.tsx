@@ -6,12 +6,12 @@ import { EXPERIENCE } from "./data/experience.data";
 
 export const Experience: React.FC = () => {
   return (
-    <section className="container">
+    <section className="page">
       <Banner image={bannerHome} />
-      <div className="container-title">
+      <div className="section-title">
         <Title text="E X P E R I E N C E" />
       </div>
-      <div className="">
+      <div>
         <Timeline companies={EXPERIENCE} />
       </div>
     </section>
