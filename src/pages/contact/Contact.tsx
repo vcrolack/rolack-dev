@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
-import { Form, useForm, useScreenSize, useValidationsForm } from "../../hooks";
+import { Form, useForm, useValidationsForm } from "../../hooks";
 import {
   Banner,
   Button,
@@ -35,7 +35,6 @@ export const Contact = () => {
   } = useForm(initialForm, useValidationsForm);
 
   const sendForm = useRef<HTMLFormElement | null>(null);
-  const { isMobile } = useScreenSize();
 
   return (
     <div className="page">
@@ -47,97 +46,71 @@ export const Contact = () => {
             <strong>C O N T A C T &nbsp; M E</strong>
           </h1>
         </div>
-        <div className={styles.wrapper}>
-          <div className={styles.card}>
-            <form
-              ref={sendForm}
-              onSubmit={(e: React.FormEvent<HTMLFormElement>) =>
-                handleSubmit(e, sendForm)
-              }
-              name="contact-form"
-              className={styles.form}
-              action=""
-            >
-              <div className={styles.inputs}>
-                <div className={styles.personalInfo}>
-                  <Input
-                    placeholder="Josh"
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    type="text"
-                    labelText="Name"
-                    name="name"
-                    value={form.name}
-                    isRequired={true}
-                  />
-                  <div className={styles.errorContainer}>
-                    {errors.name && <p className={styles.error}>{errors.name}</p>}
-                  </div>
-                  <Input
-                    placeholder="example@example.com"
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    type="email"
-                    labelText="Email"
-                    name="email"
-                    value={form.email}
-                    isRequired={true}
-                  />
-                  <div className={styles.errorContainer}>
-                    {errors.email && <p className={styles.error}>{errors.email}</p>}
-                  </div>
-                </div>
-                <div>
-                  {!isMobile && (
-                    <Textarea
-                      placeholder="Hi, I'm ..."
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      labelText="Message"
-                      rows={7}
-                      cols={50}
-                      name="message"
-                      value={form.message}
-                      isRequired={true}
-                    />
-                  )}
-                  {isMobile && (
-                    <Textarea
-                      placeholder="Hi, I'm ..."
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      labelText="Message"
-                      rows={10}
-                      cols={20}
-                      name="message"
-                      value={form.message}
-                      isRequired={true}
-                    />
-                  )}
-                  <div className={styles.errorContainer}>
-                    {errors.message && (
-                      <p className={styles.error}>{errors.message}</p>
-                    )}
-                  </div>
-                </div>
-              </div>
+        <div className={styles.card}>
+          <form
+            ref={sendForm}
+            onSubmit={(e: React.FormEvent<HTMLFormElement>) =>
+              handleSubmit(e, sendForm)
+            }
+            name="contact-form"
+            className={styles.form}
+            action=""
+          >
+            <div className={styles.row}>
+              <Input
+                placeholder="Josh"
+                onChange={handleChange}
+                onBlur={handleBlur}
+                type="text"
+                labelText="Name"
+                name="name"
+                value={form.name}
+                isRequired={true}
+                error={errors.name}
+              />
+              <Input
+                placeholder="example@example.com"
+                onChange={handleChange}
+                onBlur={handleBlur}
+                type="email"
+                labelText="Email"
+                name="email"
+                value={form.email}
+                isRequired={true}
+                error={errors.email}
+              />
+            </div>
+            <Textarea
+              placeholder="Hi, I'm ..."
+              onChange={handleChange}
+              onBlur={handleBlur}
+              labelText="Message"
+              rows={6}
+              name="message"
+              value={form.message}
+              isRequired={true}
+              error={errors.message}
+            />
+            <div className={styles.actions}>
               <div className={styles.recaptcha}>
                 <ReCAPTCHA
                   sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                  theme="dark"
                   onChange={(token: string | null) =>
                     setIsCaptchaValid(!!token)
                   }
-                ></ReCAPTCHA>
+                />
               </div>
-              <div className={styles.submit}>
-                <Button
-                  disabled={loading || !isFormValid() || !isCaptchaValid}
-                  type="submit"
-                >
-                  Send
-                </Button>
-              </div>
-            </form>
+              <Button
+                className={styles.submit}
+                disabled={loading || !isFormValid() || !isCaptchaValid}
+                type="submit"
+              >
+                Send
+              </Button>
+            </div>
+          </form>
+          {(loading || response) && (
             <div className={styles.feedback}>
               {loading && <Loader />}
               {response && (
@@ -147,7 +120,7 @@ export const Contact = () => {
                 />
               )}
             </div>
-          </div>
+          )}
         </div>
       </section>
     </div>

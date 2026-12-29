@@ -1,4 +1,5 @@
 import React from "react";
+import { cx } from "@/utils/cx";
 import styles from "./Field.module.css";
 
 interface InputProps {
@@ -10,6 +11,7 @@ interface InputProps {
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onBlur: (event: React.FocusEvent<HTMLElement>) => void;
   placeholder: string;
+  error?: string | null;
 }
 
 export const Input: React.FC<InputProps> = ({
@@ -21,14 +23,18 @@ export const Input: React.FC<InputProps> = ({
   onChange,
   onBlur,
   placeholder,
+  error,
 }) => {
+  const errorId = `${name}-error`;
+
   return (
     <div className={styles.field}>
-      <label className={styles.label} htmlFor="">
+      <label className={styles.label} htmlFor={name}>
         {labelText}
       </label>
       <input
-        className={styles.input}
+        id={name}
+        className={cx(styles.input, error && styles.invalid)}
         placeholder={placeholder}
         onChange={onChange}
         onBlur={onBlur}
@@ -36,7 +42,14 @@ export const Input: React.FC<InputProps> = ({
         name={name}
         type={type}
         value={value}
+        aria-invalid={!!error}
+        aria-describedby={error ? errorId : undefined}
       />
+      {error && (
+        <p id={errorId} className={styles.error}>
+          {error}
+        </p>
+      )}
     </div>
   );
 };

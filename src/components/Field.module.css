@@ -1,24 +1,36 @@
-/* Shared by Input and Textarea */
+/* Shared by Input and Textarea: label, control and an optional error, stacked */
 .field {
-  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
 .label {
   color: var(--color-accent);
+  font-size: 15px;
   font-weight: bold;
-  margin-bottom: 5px;
 }
 
-/* Inputs share the hairline border of cards; it turns accent on focus */
+/* Controls share the hairline border of cards; it turns accent on focus */
 .input,
 .textarea {
+  width: 100%;
+  box-sizing: border-box;
   background-color: var(--color-bg);
   border: 1px solid var(--color-glass-border);
   border-radius: var(--radius-sm);
   outline: none;
+  caret-color: var(--color-accent);
+  color: var(--color-text);
+  font-size: 16px; /* 16px+ keeps iOS from zooming in on focus */
   transition: border-color var(--duration-fast) ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.7;
 }
 
 .input:focus,
@@ -26,43 +38,26 @@
   border-color: var(--color-accent);
 }
 
+.invalid,
+.invalid:focus {
+  border-color: var(--color-danger);
+}
+
 .input {
-  width: 300px;
-  height: 30px;
-  padding: 0px 10px;
-  caret-color: var(--color-accent);
-  color: var(--color-text);
-  font-size: 18px;
+  height: 44px;
+  padding: 0 14px;
 }
 
 .textarea {
-  padding: 10px;
-  caret-color: var(--color-accent);
-  color: var(--color-text);
-  resize: none;
-  font-size: 18px;
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
 }
 
-@media screen and (min-width: 768px) and (max-width: 1023px) {
-  .field {
-    display: block;
-  }
-
-  .label {
-    margin-right: 10px;
-  }
-}
-
-@media screen and (max-width: 767px) {
-  .field {
-    display: block;
-  }
-
-  .label {
-    margin-right: 10px;
-  }
-
-  .input {
-    width: auto;
-  }
+.error {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-danger);
 }
