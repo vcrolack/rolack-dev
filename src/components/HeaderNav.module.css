@@ -134,7 +134,7 @@
   display: inherit;
 }
 
-@media screen and (min-width: 767px) and (max-width: 1023px) {
+@media screen and (min-width: 768px) and (max-width: 1023px) {
   .header {
     width: inherit;
   }
@@ -144,7 +144,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .header {
     width: 80%;
   }

@@ -35,7 +35,7 @@ export const Contact = () => {
   } = useForm(initialForm, useValidationsForm);
 
   const sendForm = useRef<HTMLFormElement | null>(null);
-  const { width } = useScreenSize();
+  const { isMobile } = useScreenSize();
 
   return (
     <div className="page">
@@ -88,7 +88,7 @@ export const Contact = () => {
                   </div>
                 </div>
                 <div>
-                  {width > 767 && (
+                  {!isMobile && (
                     <Textarea
                       placeholder="Hi, I'm ..."
                       onChange={handleChange}
@@ -101,7 +101,7 @@ export const Contact = () => {
                       isRequired={true}
                     />
                   )}
-                  {width < 767 && (
+                  {isMobile && (
                     <Textarea
                       placeholder="Hi, I'm ..."
                       onChange={handleChange}

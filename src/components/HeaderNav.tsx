@@ -18,7 +18,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 export const HeaderNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { width } = useScreenSize();
+  const { isMobile } = useScreenSize();
 
   const barClass = cx(styles.bar, isMenuOpen ? styles.clicked : styles.unclicked);
 
@@ -30,7 +30,7 @@ export const HeaderNav = () => {
 
   return (
     <header className={styles.header}>
-      {width > 767 && (
+      {!isMobile && (
         <>
           {logoBlock}
           <nav>
@@ -47,7 +47,7 @@ export const HeaderNav = () => {
         </>
       )}
 
-      {width < 767 && (
+      {isMobile && (
         <>
           {logoBlock}
           <div

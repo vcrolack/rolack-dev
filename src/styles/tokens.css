@@ -2,9 +2,9 @@
  * Design tokens: the single source of truth for colors, type, radii,
  * shadows and motion. Use these variables instead of raw values.
  *
- * Breakpoints (CSS variables don't work inside @media, so keep them in sync by hand):
- *   mobile  <= 768px
- *   tablet  767px – 1023px
+ * Breakpoints live in breakpoints.ts (CSS variables don't work inside @media):
+ *   mobile  <= 767px
+ *   tablet  768px – 1023px
  *   desktop >= 1024px
  */
 :root {
