@@ -2,6 +2,7 @@ export * from "./Banner";
 export * from "./Footer";
 export * from "./HeaderNav";
 export * from "./Input";
+export * from "./LanguageSwitcher";
 export * from "./Loader";
 export * from "./Message";
 export * from "./Project";

@@ -75,8 +75,12 @@
   transition: all var(--duration-base);
 }
 
-.header a:hover {
+.header li a:hover {
   color: var(--color-accent);
+}
+
+.language {
+  margin-left: 15px;
 }
 
 .activated {
@@ -198,6 +202,13 @@
   transition:
     opacity var(--duration-fast) ease-in,
     transform var(--duration-fast) ease-in;
+}
+
+.menuLanguage {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 18px;
+  border-top: 1px solid var(--color-glass-border);
 }
 
 .menuOpen {
