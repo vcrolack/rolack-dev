@@ -7,6 +7,12 @@ interface Intro {
   paragraphs: string[];
 }
 
+/** The resume PDF in each language (served from /public) and its download name. */
+export const RESUME: Localized<{ url: string; filename: string }> = {
+  en: { url: "/cv-en.pdf", filename: "Victor-Rolack-Resume.pdf" },
+  es: { url: "/cv-es.pdf", filename: "Victor-Rolack-CV.pdf" },
+};
+
 export const INTRO: Localized<Intro> = {
   en: {
     greeting: "My name is",

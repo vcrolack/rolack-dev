@@ -8,7 +8,13 @@ import {
 
 import { Home, Portfolio, Services, Contact } from "@pages/";
 import { HeaderNav, Footer } from "@components/";
-import { I18nProvider, LANGS, localizePath, type Lang } from "@/i18n";
+import {
+  DocumentMeta,
+  I18nProvider,
+  LANGS,
+  localizePath,
+  type Lang,
+} from "@/i18n";
 import { Experience } from "../pages/experience/Experience";
 
 const PAGES = [
@@ -21,6 +27,7 @@ const PAGES = [
 
 const LangLayout = ({ lang }: { lang: Lang }) => (
   <I18nProvider lang={lang}>
+    <DocumentMeta />
     {/* Header and Nav */}
     <HeaderNav />
     {/* Main content */}

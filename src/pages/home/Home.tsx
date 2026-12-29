@@ -5,7 +5,7 @@ import { Banner, Button } from "@components/";
 import { bannerHome, victor } from "@assets/img";
 import { Technologies } from "./technologies/Technologies";
 import { Experience } from "./experience/Experience";
-import { INTRO } from "./intro";
+import { INTRO, RESUME } from "./intro";
 import { useI18n } from "@/i18n";
 import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Home.module.css";
@@ -13,6 +13,7 @@ import styles from "./Home.module.css";
 export const Home = () => {
   const { t, localize } = useI18n();
   const intro = localize(INTRO);
+  const resume = localize(RESUME);
 
   const handleDownload = (url: string, filename: string) => {
     axios
@@ -48,7 +49,7 @@ export const Home = () => {
                 <div className={styles.resume}>
                   <Button
                     onClick={() =>
-                      handleDownload("/curriculum.pdf", "resume.pdf")
+                      handleDownload(resume.url, resume.filename)
                     }
                   >
                     {t.home.resume}

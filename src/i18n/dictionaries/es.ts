@@ -1,6 +1,11 @@
 import type { Dictionary } from "./en";
 
 export const es: Dictionary = {
+  meta: {
+    title: "Rolack Dev | Víctor Rolack, Desarrollador Full Stack Senior",
+    description:
+      "Portafolio de Víctor Rolack, Desarrollador Full Stack Senior: experiencia, proyectos y contacto.",
+  },
   nav: {
     home: "Inicio",
     experience: "Experiencia",

@@ -4,6 +4,11 @@
  * Strings that need a value are functions, so each language can place it.
  */
 export const en = {
+  meta: {
+    title: "Rolack Dev | Víctor Rolack, Senior Full Stack Developer",
+    description:
+      "Portfolio of Víctor Rolack, Senior Full Stack Developer: experience, projects and contact.",
+  },
   nav: {
     home: "Home",
     experience: "Experience",
