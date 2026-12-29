@@ -19,6 +19,12 @@
   --color-surface-translucent: rgba(26, 26, 26, 0.6);
   --color-surface-raised: #202020;
 
+  /* Glass (translucent, blurred surfaces such as the floating header) */
+  --color-glass: rgba(26, 26, 26, 0.6);
+  --color-glass-fallback: rgba(26, 26, 26, 0.95);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --blur-glass: 16px;
+
   /* Text */
   --color-text: #fff;
   --color-text-muted: #9aa3ad;
@@ -47,7 +53,7 @@
   --radius-pill: 999px;
 
   /* Shadows */
-  --shadow-header: -4px 25px 34px -9px rgba(0, 0, 0, 0.41);
+  --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.25);
   --shadow-accent-glow: 0px 2px 10px -1px var(--color-accent);
 

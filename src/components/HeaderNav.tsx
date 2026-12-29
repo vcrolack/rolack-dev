@@ -67,9 +67,9 @@ export const HeaderNav = () => {
             className={cx(styles.menu, isMenuOpen && styles.menuOpen)}
           >
             <ul>
-              <hr />
               {LINKS.map(({ to, label }, index) => (
                 <Fragment key={to}>
+                  {index > 0 && <hr />}
                   <li style={{ "--i": index } as CSSProperties}>
                     <NavLink
                       to={to}
@@ -79,7 +79,6 @@ export const HeaderNav = () => {
                       {label}
                     </NavLink>
                   </li>
-                  <hr />
                 </Fragment>
               ))}
             </ul>

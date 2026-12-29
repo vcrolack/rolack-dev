@@ -1,38 +1,63 @@
+/* Floating island: detached from the browser edges, pill-shaped and translucent */
 .header {
-  width: 85%;
-  height: 135px;
+  --header-height: 88px;
+  --header-gap: 16px; /* space between the browser chrome and the island */
+
   position: fixed;
-  margin-bottom: 15px;
-  background-color: var(--color-surface);
-  border-bottom-left-radius: var(--radius-xl);
-  border-bottom-right-radius: var(--radius-xl);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: var(--shadow-header);
+  top: var(--header-gap);
+  left: 0;
+  right: 0;
   z-index: 1000;
+  width: 85%;
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: 28px;
+  box-sizing: border-box;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+}
+
+/* The glass lives on a pseudo-element: an element with backdrop-filter
+   becomes a "backdrop root", which would stop the mobile menu (one of its
+   children) from blurring the page behind it. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.header::before,
+.menu {
+  border: 1px solid var(--color-glass-border);
+  background-color: var(--color-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  backdrop-filter: blur(var(--blur-glass)) saturate(160%);
+  box-shadow: var(--shadow-floating);
 }
 
 .logo {
-  height: 75px;
-  width: 150px;
-  flex-grow: 2;
+  height: calc(var(--header-height) - 28px);
+  display: flex;
+  align-items: center;
 }
 
 .logo img {
-  width: 100%;
+  width: auto;
   height: 100%;
 }
 
 /* Desktop navigation */
 .header nav {
-  flex-grow: 1;
+  margin-left: auto;
 }
 
 .header nav ul {
-  height: 135px;
+  margin: 0;
+  padding: 0;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
   list-style: none;
 }
@@ -60,10 +85,8 @@
 
 /* Mobile burger menu */
 .burger {
-  width: 85%;
-  margin-right: 20px;
+  margin-left: auto;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
 }
 
@@ -139,38 +162,37 @@
   rotate: -45deg;
 }
 
+/* Mobile menu: a second floating panel that drops just below the island */
 .menu {
-  width: 100%;
-  height: 70vh;
-  border-bottom-left-radius: var(--radius-sm);
-  border-bottom-right-radius: var(--radius-sm);
-  background-color: var(--color-surface);
   position: absolute;
-  top: 0;
-  z-index: -1;
-  display: flex;
-  align-items: center;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  padding: 8px 24px;
+  border-radius: var(--radius-xl);
 
-  /* Closed: rolled up behind the header. visibility waits for the roll-up
-     to finish so links can't be focused or clicked while hidden. */
-  clip-path: inset(0 0 100% 0);
+  /* Closed: faded and slightly raised. visibility waits for the fade to
+     finish so links can't be focused or clicked while hidden. */
+  opacity: 0;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top center;
   visibility: hidden;
   transition:
-    clip-path var(--duration-base) var(--ease-in),
-    visibility 0s linear var(--duration-base);
+    opacity var(--duration-fast) var(--ease-in),
+    transform var(--duration-fast) var(--ease-in),
+    visibility 0s linear var(--duration-fast);
 }
 
 .menu ul {
   width: 100%;
   margin: 0;
   padding: 0;
-  text-decoration: none;
   list-style: none;
 }
 
 .menu ul li {
   text-align: center;
-  margin: 25px 0;
+  margin: 18px 0;
   opacity: 0;
   transform: translateY(-8px);
   transition:
@@ -179,21 +201,31 @@
 }
 
 .menuOpen {
-  clip-path: inset(0);
+  opacity: 1;
+  transform: none;
   visibility: visible;
   transition:
-    clip-path var(--duration-slow) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out),
     visibility 0s;
 }
 
-/* Links fade in one after another (--i is set per link) once the panel unrolls */
+/* Links fade in one after another (--i is set per link) as the panel drops */
 .menuOpen ul li {
   opacity: 1;
   transform: none;
   transition:
     opacity var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
-  transition-delay: calc(120ms + var(--i, 0) * 50ms);
+  transition-delay: calc(80ms + var(--i, 0) * 50ms);
+}
+
+/* Without blur support a translucent panel is hard to read: make it opaque */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header::before,
+  .menu {
+    background-color: var(--color-glass-fallback);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,23 +238,16 @@
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   .header {
-    width: inherit;
-  }
-
-  .logo {
-    margin-left: 10px;
+    width: calc(100% - 2 * var(--header-gap));
   }
 }
 
 @media screen and (max-width: 767px) {
   .header {
-    width: 80%;
-  }
+    --header-height: 76px;
+    --header-gap: 12px;
 
-  .logo {
-    width: 500px;
-    margin-left: 20px;
-    display: flex;
-    justify-content: center;
+    width: calc(100% - 2 * var(--header-gap));
+    padding-inline: 20px;
   }
 }
