@@ -8,7 +8,7 @@ interface BannerProps {
 export const Banner: React.FC<BannerProps> = ({ image }) => {
   return (
     <div className={styles.banner}>
-      <img src={image} alt="An something" />
+      <img src={image} alt="" />
     </div>
   );
 };

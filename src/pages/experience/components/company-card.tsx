@@ -1,9 +1,11 @@
 import { CompanyExperience } from "../../../interfaces/company-experience";
 import { cx } from "@/utils/cx";
+import { useI18n } from "@/i18n";
 import { RoleItem } from "./role-item";
 import styles from "./Timeline.module.css";
 
 export function CompanyCard({ company }: { company: CompanyExperience }) {
+  const { t } = useI18n();
   const { company: companyName, website, location, logoUrl, roles } = company;
   const sortedRoles = roles
     .slice()
@@ -15,7 +17,7 @@ export function CompanyCard({ company }: { company: CompanyExperience }) {
         {logoUrl && (
           <img
             src={logoUrl}
-            alt={`${companyName} logo`}
+            alt={t.experience.logoAlt(companyName)}
             className={styles.logo}
           />
         )}
@@ -36,7 +38,7 @@ export function CompanyCard({ company }: { company: CompanyExperience }) {
       {/* Several roles read as a progression, joined by a thin inner line */}
       <ol
         className={cx(styles.roles, sortedRoles.length > 1 && styles.progression)}
-        aria-label={`Roles at ${companyName}`}
+        aria-label={t.experience.rolesAt(companyName)}
       >
         {sortedRoles.map((role, index) => (
           <RoleItem key={role.id} role={role} isLatest={index === 0} />

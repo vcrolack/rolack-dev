@@ -1,6 +1,7 @@
 import { Fragment, isValidElement, useId, useState, type ReactNode } from "react";
 import { Role } from "../../../interfaces/role";
 import { cx } from "@/utils/cx";
+import { useI18n } from "@/i18n";
 import { DateRange } from "./date-range";
 import { TechTag } from "./tech-tag";
 import styles from "./Timeline.module.css";
@@ -22,6 +23,7 @@ interface RoleItemProps {
 }
 
 export function RoleItem({ role, isLatest }: RoleItemProps) {
+  const { t } = useI18n();
   const [isExpanded, setIsExpanded] = useState(isLatest);
   const detailsId = useId();
   const hasDescription = role.description?.length > 0;
@@ -63,7 +65,7 @@ export function RoleItem({ role, isLatest }: RoleItemProps) {
           aria-controls={detailsId}
           onClick={() => setIsExpanded((open) => !open)}
         >
-          {isExpanded ? "Hide details" : "Show details"}
+          {isExpanded ? t.experience.hideDetails : t.experience.showDetails}
           <span className={styles.chevron} aria-hidden="true" />
         </button>
       )}

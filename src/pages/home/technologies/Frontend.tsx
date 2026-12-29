@@ -14,10 +14,12 @@ import {
   Swift,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import { useI18n } from "@/i18n";
 import styles from "./Technologies.module.css";
 import { Stack } from "../../../interfaces/stack";
 
 export const Frontend = () => {
+  const { t } = useI18n();
   const stack: Stack[] = [
     {
       logo: Html5,
@@ -42,7 +44,7 @@ export const Frontend = () => {
 
   return (
     <>
-      <h2>Front-end</h2>
+      <h2>{t.stack.frontend}</h2>
       <div className={styles.row}>
         <div className={styles.group}>
           {stack.map((tech, index) => (

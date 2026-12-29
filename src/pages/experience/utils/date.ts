@@ -1,11 +1,18 @@
-// src/components/experience/date.utils.ts
+import type { Lang } from "@/i18n";
+
 export const isCurrent = (end?: string) => !end;
 
-export function formatMonth(iso: string) {
+/** "2024-05" → "May 2024" / "may 2024", in the given language. */
+export function formatMonth(iso: string, lang: Lang) {
   const [y, m] = iso.split("-");
   const d = new Date(Number(y), Number(m) - 1, 1);
-  return d.toLocaleString(undefined, { month: "short", year: "numeric" });
+  return d.toLocaleString(lang, { month: "short", year: "numeric" });
 }
 
-export const rangeLabel = (start: string, end?: string) =>
-  `${formatMonth(start)} — ${end ? formatMonth(end) : "current"}`;
+export const rangeLabel = (
+  start: string,
+  end: string | undefined,
+  lang: Lang,
+  currentLabel: string,
+) =>
+  `${formatMonth(start, lang)} — ${end ? formatMonth(end, lang) : currentLabel}`;

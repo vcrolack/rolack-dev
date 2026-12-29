@@ -3,9 +3,12 @@ import React from "react";
 import { bannerHome } from "../assets/img";
 import { ReactLogo, Django } from "../assets/stackLogos";
 import { Banner, Service } from "@components/";
+import { useI18n } from "@/i18n";
+import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Services.module.css";
 
 export const Services = () => {
+  const { t } = useI18n();
   const frontList = [
     "High fidelity mockups",
     "Programming interfaces",
@@ -16,7 +19,7 @@ export const Services = () => {
     <div className="page">
       <Banner image={bannerHome} />
       <div className="section-title">
-        <h2>S E R V I C E S</h2>
+        <h2>{letterSpaced(t.services.title)}</h2>
       </div>
       <section id="services" className={styles.services}>
         <Service

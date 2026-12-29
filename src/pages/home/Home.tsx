@@ -5,9 +5,13 @@ import { Banner, Button } from "@components/";
 import { bannerHome, victor } from "@assets/img";
 import { Technologies } from "./technologies/Technologies";
 import { Experience } from "./experience/Experience";
+import { useI18n } from "@/i18n";
+import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Home.module.css";
 
 export const Home = () => {
+  const { t } = useI18n();
+
   const handleDownload = (url: string, filename: string) => {
     axios
       .get(url, {
@@ -29,7 +33,7 @@ export const Home = () => {
             </div>
             <div className={styles.aboutMe}>
               <div className={styles.info}>
-                <h2 className={styles.welcome}>W E L C O M E</h2>
+                <h2 className={styles.welcome}>{letterSpaced(t.home.welcome)}</h2>
                 <h2 className={styles.subtitle}>
                   My name is <strong>Víctor Rolack</strong>,<br />
                   <strong>Senior Full Stack Developer</strong>
@@ -58,7 +62,7 @@ export const Home = () => {
                       handleDownload("/curriculum.pdf", "resume.pdf")
                     }
                   >
-                    My resume
+                    {t.home.resume}
                   </Button>
                 </div>
               </div>

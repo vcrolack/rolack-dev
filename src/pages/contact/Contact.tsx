@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 
-import { Form, useForm, useValidationsForm } from "../../hooks";
+import { Form, useForm, validateContactForm } from "../../hooks";
 import {
   Banner,
   Button,
@@ -11,6 +11,8 @@ import {
   Message,
 } from "@components/";
 import { bannerHome } from "@assets/img";
+import { useI18n } from "@/i18n";
+import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Contact.module.css";
 
 const initialForm: Form = {
@@ -20,6 +22,8 @@ const initialForm: Form = {
 };
 
 export const Contact = () => {
+  const { t } = useI18n();
+  const { contact } = t;
   const {
     form,
     errors,
@@ -32,7 +36,11 @@ export const Contact = () => {
     handleSubmit,
     isFormValid,
     setIsCaptchaValid,
-  } = useForm(initialForm, useValidationsForm);
+  } = useForm(
+    initialForm,
+    (form) => validateContactForm(form, contact.errors),
+    { sent: contact.sent, failed: contact.failed },
+  );
 
   const sendForm = useRef<HTMLFormElement | null>(null);
 
@@ -42,8 +50,8 @@ export const Contact = () => {
       <section id="contact" className={styles.contact}>
         <div className="section-title">
           <h1>
-            Do you have a project in mind? <br />{" "}
-            <strong>C O N T A C T &nbsp; M E</strong>
+            {contact.heading} <br />{" "}
+            <strong>{letterSpaced(contact.title)}</strong>
           </h1>
         </div>
         <div className={styles.card}>
@@ -58,22 +66,22 @@ export const Contact = () => {
           >
             <div className={styles.row}>
               <Input
-                placeholder="Josh"
+                placeholder={contact.placeholders.name}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 type="text"
-                labelText="Name"
+                labelText={contact.labels.name}
                 name="name"
                 value={form.name}
                 isRequired={true}
                 error={errors.name}
               />
               <Input
-                placeholder="example@example.com"
+                placeholder={contact.placeholders.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
                 type="email"
-                labelText="Email"
+                labelText={contact.labels.email}
                 name="email"
                 value={form.email}
                 isRequired={true}
@@ -81,10 +89,10 @@ export const Contact = () => {
               />
             </div>
             <Textarea
-              placeholder="Hi, I'm ..."
+              placeholder={contact.placeholders.message}
               onChange={handleChange}
               onBlur={handleBlur}
-              labelText="Message"
+              labelText={contact.labels.message}
               rows={6}
               name="message"
               value={form.message}
@@ -106,7 +114,7 @@ export const Contact = () => {
                 disabled={loading || !isFormValid() || !isCaptchaValid}
                 type="submit"
               >
-                Send
+                {contact.send}
               </Button>
             </div>
           </form>
@@ -115,7 +123,7 @@ export const Contact = () => {
               {loading && <Loader />}
               {response && (
                 <Message
-                  msg={messageResponse?.message ?? "Unexpected error"}
+                  msg={messageResponse?.message ?? contact.unexpectedError}
                   fontColor={messageResponse?.color ?? "var(--color-danger)"}
                 />
               )}
