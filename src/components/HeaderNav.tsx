@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "@assets/img/nav-logo/logo-buenoo.svg";
 
@@ -19,8 +19,6 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export const HeaderNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isMobile } = useScreenSize();
-
-  const barClass = cx(styles.bar, isMenuOpen ? styles.clicked : styles.unclicked);
 
   const logoBlock = (
     <div className={styles.logo}>
@@ -50,23 +48,34 @@ export const HeaderNav = () => {
       {isMobile && (
         <>
           {logoBlock}
-          <div
-            className={styles.burger}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            <div className={barClass}></div>
-            <div className={barClass}></div>
-            <div className={barClass}></div>
+          <div className={styles.burger}>
+            <button
+              type="button"
+              className={cx(styles.burgerButton, isMenuOpen && styles.open)}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <span className={styles.bar} />
+              <span className={styles.bar} />
+              <span className={styles.bar} />
+            </button>
           </div>
           <div
-            className={cx(styles.menu, isMenuOpen ? styles.visible : styles.hidden)}
+            id="mobile-menu"
+            className={cx(styles.menu, isMenuOpen && styles.menuOpen)}
           >
             <ul>
               <hr />
-              {LINKS.map(({ to, label }) => (
+              {LINKS.map(({ to, label }, index) => (
                 <Fragment key={to}>
-                  <li>
-                    <NavLink to={to} className={linkClass}>
+                  <li style={{ "--i": index } as CSSProperties}>
+                    <NavLink
+                      to={to}
+                      className={linkClass}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
                       {label}
                     </NavLink>
                   </li>

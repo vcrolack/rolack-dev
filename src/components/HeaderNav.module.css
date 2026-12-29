@@ -62,40 +62,81 @@
 .burger {
   width: 85%;
   margin-right: 20px;
-  background-color: var(--color-surface);
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-around;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+/* The three bars sit stacked in the same grid cell, centered, and are pulled
+   apart with translate. Opening brings them back to the exact center and
+   rotates them, so the X is always perfectly centered. */
+.burgerButton {
+  --bar-width: 4em;
+  --bar-height: 0.5em;
+  --bar-offset: 1em; /* bar height + gap between bars */
+  --tap-padding: 8px;
+
+  display: grid;
+  place-items: center;
+  width: calc(var(--bar-width) + 2 * var(--tap-padding));
+  height: calc(var(--bar-height) + 2 * var(--bar-offset) + 2 * var(--tap-padding));
+  margin-right: calc(-1 * var(--tap-padding));
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.burgerButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .bar {
-  width: 4em;
-  height: 0.5em;
-  margin-bottom: 0.5em;
+  grid-area: 1 / 1;
+  width: var(--bar-width);
+  height: var(--bar-height);
+  border-radius: var(--radius-pill);
   background-color: var(--color-accent);
-  border-radius: 0.5em;
+
+  /* Closing: straighten first, then spread apart */
+  transition:
+    rotate var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out) var(--duration-fast),
+    opacity 0s linear var(--duration-fast);
 }
 
-.bar.clicked:nth-child(1) {
-  transform: rotate(45deg) translate(0.75em, 1.25em);
-  transition: ease-out 0.5s;
+.bar:nth-child(1) {
+  translate: 0 calc(-1 * var(--bar-offset));
 }
 
-.bar.clicked:nth-child(2) {
-  transform: scale(0);
-  transition: ease-out 0.5s;
+.bar:nth-child(3) {
+  translate: 0 var(--bar-offset);
 }
 
-.bar.clicked:nth-child(3) {
-  transform: rotate(135deg) translate(-0.5em, 1em);
-  transition: ease-out 0.5s;
+/* Opening: meet in the center first, then rotate into an X */
+.open .bar {
+  transition:
+    translate var(--duration-fast) var(--ease-out),
+    rotate var(--duration-base) var(--ease-out) var(--duration-fast),
+    opacity 0s linear var(--duration-fast);
 }
 
-.bar.unclicked {
-  transform: rotate(0) translate(0);
-  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s;
+.open .bar:nth-child(1) {
+  translate: 0 0;
+  rotate: 45deg;
+}
+
+.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.open .bar:nth-child(3) {
+  translate: 0 0;
+  rotate: -45deg;
 }
 
 .menu {
@@ -109,6 +150,14 @@
   z-index: -1;
   display: flex;
   align-items: center;
+
+  /* Closed: rolled up behind the header. visibility waits for the roll-up
+     to finish so links can't be focused or clicked while hidden. */
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--duration-base) var(--ease-in),
+    visibility 0s linear var(--duration-base);
 }
 
 .menu ul {
@@ -122,16 +171,37 @@
 .menu ul li {
   text-align: center;
   margin: 25px 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--duration-fast) ease-in,
+    transform var(--duration-fast) ease-in;
 }
 
-/* Must come after .menu so they win over its display */
-.hidden {
-  display: none;
+.menuOpen {
+  clip-path: inset(0);
+  visibility: visible;
+  transition:
+    clip-path var(--duration-slow) var(--ease-out),
+    visibility 0s;
 }
 
-.visible {
-  width: 100%;
-  display: inherit;
+/* Links fade in one after another (--i is set per link) once the panel unrolls */
+.menuOpen ul li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+  transition-delay: calc(120ms + var(--i, 0) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .menu,
+  .menu ul li {
+    transition: none;
+  }
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {
