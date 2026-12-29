@@ -5,6 +5,9 @@ export type Lang = (typeof LANGS)[number];
 /** The default language is served at the root, without a URL prefix. */
 export const DEFAULT_LANG: Lang = "en";
 
+/** A value written in every language, such as a translated text. */
+export type Localized<T> = Record<Lang, T>;
+
 /** Each language's name, written in that language. */
 export const LANG_NAMES: Record<Lang, string> = {
   en: "English",

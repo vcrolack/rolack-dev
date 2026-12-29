@@ -23,16 +23,17 @@ interface RoleItemProps {
 }
 
 export function RoleItem({ role, isLatest }: RoleItemProps) {
-  const { t } = useI18n();
+  const { t, localize } = useI18n();
   const [isExpanded, setIsExpanded] = useState(isLatest);
   const detailsId = useId();
-  const hasDescription = role.description?.length > 0;
+  const description = localize(role.description);
+  const hasDescription = description.length > 0;
   const canToggle = hasDescription && !isLatest;
 
   return (
     <li className={cx(styles.role, isLatest && styles.latest)}>
       <div className={styles.roleHead}>
-        <h3 className={styles.roleTitle}>{role.title}</h3>
+        <h3 className={styles.roleTitle}>{localize(role.title)}</h3>
         <DateRange start={role.start} end={role.end} />
       </div>
 
@@ -43,7 +44,7 @@ export function RoleItem({ role, isLatest }: RoleItemProps) {
         >
           <div className={styles.detailsInner}>
             <div className={styles.description}>
-              {role.description.map(renderBlock)}
+              {description.map(renderBlock)}
             </div>
           </div>
         </div>

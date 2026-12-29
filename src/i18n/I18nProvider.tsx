@@ -1,6 +1,6 @@
 import { createContext, useEffect, useMemo, type ReactNode } from "react";
 
-import { localizePath, type Lang } from "./config";
+import { localizePath, type Lang, type Localized } from "./config";
 import { en, type Dictionary } from "./dictionaries/en";
 import { es } from "./dictionaries/es";
 
@@ -12,6 +12,8 @@ export interface I18nContextValue {
   t: Dictionary;
   /** URL of an app path ("/experience") in the current language. */
   localePath: (path: string) => string;
+  /** The current language's version of a localized value. */
+  localize: <T>(value: Localized<T>) => T;
 }
 
 export const I18nContext = createContext<I18nContextValue | null>(null);
@@ -31,6 +33,7 @@ export const I18nProvider = ({ lang, children }: Props) => {
       lang,
       t: DICTIONARIES[lang],
       localePath: (path) => localizePath(path, lang),
+      localize: (value) => value[lang],
     }),
     [lang],
   );

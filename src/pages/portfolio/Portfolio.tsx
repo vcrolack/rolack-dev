@@ -19,7 +19,7 @@ const FILTER_BUTTONS: {
 ];
 
 export const Portfolio = () => {
-  const { t } = useI18n();
+  const { t, localize } = useI18n();
   const [activeFilter, setActiveFilter] = useState<AreaKey>(filters.All);
   const [projectsFiltered, setProjectsFiltered] =
     useState<Projects[]>(projects);
@@ -55,7 +55,7 @@ export const Portfolio = () => {
               key={index}
               githubUrl={project.githubUrl}
               name={project.name}
-              description={project.description}
+              description={localize(project.description)}
               img={project.img}
               stack={project.stack}
               urlDeployed={project.urlDeployed ? project.urlDeployed : ""}

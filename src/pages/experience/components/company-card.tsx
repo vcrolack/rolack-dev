@@ -5,7 +5,7 @@ import { RoleItem } from "./role-item";
 import styles from "./Timeline.module.css";
 
 export function CompanyCard({ company }: { company: CompanyExperience }) {
-  const { t } = useI18n();
+  const { t, localize } = useI18n();
   const { company: companyName, website, location, logoUrl, roles } = company;
   const sortedRoles = roles
     .slice()
@@ -31,7 +31,7 @@ export function CompanyCard({ company }: { company: CompanyExperience }) {
               companyName
             )}
           </h2>
-          {location && <p className={styles.location}>{location}</p>}
+          {location && <p className={styles.location}>{localize(location)}</p>}
         </div>
       </header>
 

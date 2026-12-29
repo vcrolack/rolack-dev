@@ -1,3 +1,4 @@
+import type { Localized } from "@/i18n";
 import { Role } from "./role";
 
 export interface CompanyExperience {
@@ -5,6 +6,6 @@ export interface CompanyExperience {
   company: string;
   website?: string;
   logoUrl: string;
-  location?: string;
+  location?: Localized<string>;
   roles: Role[];
 }
