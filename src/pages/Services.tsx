@@ -3,6 +3,7 @@ import React from "react";
 import { bannerHome } from "../assets/img";
 import { ReactLogo, Django } from "../assets/stackLogos";
 import { Banner, Service } from "@components/";
+import styles from "./Services.module.css";
 
 export const Services = () => {
   const frontList = [
@@ -12,12 +13,12 @@ export const Services = () => {
   ];
   const backList = ["API rest", "Database model", "Authentication service"];
   return (
-    <div className="container">
+    <div className="page">
       <Banner image={bannerHome} />
-      <div className="container-title">
+      <div className="section-title">
         <h2>S E R V I C E S</h2>
       </div>
-      <section id="services">
+      <section id="services" className={styles.services}>
         <Service
           type={"Front-end"}
           description={

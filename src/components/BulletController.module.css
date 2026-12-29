@@ -1,0 +1,27 @@
+.controller {
+  margin: 30px 0 30px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.arrow {
+  cursor: pointer;
+}
+
+.arrow svg {
+  color: var(--color-accent);
+}
+
+.bullets {
+  display: flex;
+  align-items: center;
+}
+
+.bullets svg {
+  margin: 0 10px 0 10px;
+  color: var(--color-surface);
+}
+
+.bullets .active {
+  color: var(--color-accent);
+}

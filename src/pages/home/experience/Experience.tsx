@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Title, BulletController } from "@components/";
 import { experienceData, ExperienceCard } from ".";
+import styles from "./Experience.module.css";
 
 export const Experience = () => {
   const [activeCard, setActiveCard] = useState<number>(0);
@@ -31,12 +32,12 @@ export const Experience = () => {
   }, [activeCard]);
 
   return (
-    <section id="experience">
-      <div className="container-title">
+    <section id="experience" className={styles.experience}>
+      <div className="section-title">
         <Title text="E X P E R I E N C E" />
       </div>
-      <div className="container-experience" ref={containerRef}>
-        <div className="experience-cards">
+      <div className={styles.track} ref={containerRef}>
+        <div className={styles.cards}>
           {experienceData.map((experience, index) => (
             <ExperienceCard
               key={experience.id}

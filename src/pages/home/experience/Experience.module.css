@@ -1,0 +1,24 @@
+.experience {
+  width: 100%;
+  padding: 30px 0 30px 0;
+  margin-bottom: 50px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  transition: transform 1s ease-in-out;
+}
+
+.cards {
+  width: 100%;
+  display: flex;
+  justify-items: center;
+  z-index: 1;
+}

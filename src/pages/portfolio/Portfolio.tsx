@@ -1,8 +1,17 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Banner } from "@components/Banner";
 import { Project } from "@components/Project";
 import { bannerHome } from "@assets/img";
+import { cx } from "@/utils/cx";
 import { projects, areas as filters, AreaKey, Projects } from "./projects";
+import styles from "./Portfolio.module.css";
+
+const FILTER_BUTTONS: { filter: AreaKey; label: string }[] = [
+  { filter: filters.All, label: "All" },
+  { filter: filters.Frontend, label: "Front-end" },
+  { filter: filters.Backend, label: "Back-end" },
+  { filter: filters.Others, label: "Others" },
+];
 
 export const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState<AreaKey>(filters.All);
@@ -16,49 +25,24 @@ export const Portfolio = () => {
     setProjectsFiltered(filtered);
   }, [activeFilter]);
 
-  const handleFilter = (filter: AreaKey) => setActiveFilter(filter);
-
   return (
-    <div className="container">
+    <div className="page">
       <Banner image={bannerHome} />
-      <div className="container-section-title">
-        <h2 className="title-section">P O R T F O L I O</h2>
-        <div className="projects-filter">
-          <p
-            onClick={() => handleFilter(filters.All)}
-            className={`filter-buttons ${
-              activeFilter === filters.All ? "active" : ""
-            }`}
-          >
-            All
-          </p>
-          <p
-            onClick={() => handleFilter(filters.Frontend)}
-            className={`filter-buttons ${
-              activeFilter === filters.Frontend ? "active" : ""
-            }`}
-          >
-            Front-end
-          </p>
-          <p
-            onClick={() => handleFilter(filters.Backend)}
-            className={`filter-buttons ${
-              activeFilter === filters.Backend ? "active" : ""
-            }`}
-          >
-            Back-end
-          </p>
-          <p
-            onClick={() => handleFilter(filters.Others)}
-            className={`filter-buttons ${
-              activeFilter === filters.Others ? "active" : ""
-            }`}
-          >
-            Others
-          </p>
+      <div className={styles.header}>
+        <h2>P O R T F O L I O</h2>
+        <div className={styles.filters}>
+          {FILTER_BUTTONS.map(({ filter, label }) => (
+            <p
+              key={filter}
+              onClick={() => setActiveFilter(filter)}
+              className={cx(styles.filter, activeFilter === filter && styles.active)}
+            >
+              {label}
+            </p>
+          ))}
         </div>
       </div>
-      <section id="projects">
+      <section id="projects" className={styles.projects}>
         {projectsFiltered.map((project, index) => {
           return (
             <Project

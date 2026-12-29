@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./Service.module.css";
 
 interface ServiceProps {
   type: string;
@@ -14,17 +15,17 @@ export const Service: React.FC<ServiceProps> = ({
   list,
 }) => {
   return (
-    <div className="service-container">
-      <div className="container-left-block">
-        <div className="container-title">
+    <div className={styles.service}>
+      <div className={styles.left}>
+        <div className={styles.title}>
           <h2>{type}</h2>
         </div>
-        <div className="container-logo">
+        <div className={styles.logo}>
           <img src={icon} alt="" />
         </div>
       </div>
-      <div className="container-right-block">
-        <div className="description-service">
+      <div className={styles.right}>
+        <div className={styles.description}>
           <p>{description}</p>
           {list.map((item, index) => {
             return <li key={index}>{item}</li>;

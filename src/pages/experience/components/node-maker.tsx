@@ -1,4 +1,5 @@
+import styles from "./Timeline.module.css";
 // src/components/experience/NodeMarker.tsx
 export function NodeMarker() {
-  return <span className="xp__node" aria-hidden="true" />;
+  return <span className={styles.node} aria-hidden="true" />;
 }

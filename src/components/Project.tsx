@@ -2,6 +2,8 @@ import React from "react";
 import { Title } from "./Title";
 import { Text } from "./Text";
 import { StackLogo } from "./StackLogo";
+import { Button } from "./Button";
+import styles from "./Project.module.css";
 
 interface ProjectProps {
   githubUrl: string;
@@ -21,19 +23,19 @@ export const Project: React.FC<ProjectProps> = ({
   urlDeployed,
 }) => {
   return (
-    <div className="project-card">
-      <div id="container-detail-project-card" className="project-card-detail">
-        <div className="container-img-project">
+    <div className={styles.card}>
+      <div id="container-detail-project-card" className={styles.detail}>
+        <div className={styles.image}>
           <img src={img} alt="An  about the project" />
         </div>
-        <div className="info-project">
-          <div className="container-title">
+        <div className={styles.info}>
+          <div className={styles.title}>
             <Title text={name} />
           </div>
-          <div className="description">
+          <div className={styles.description}>
             <Text text={description} />
             {stack && (
-              <div className="stack-project">
+              <div className={styles.stack}>
                 {stack.map((logo, index) => (
                   <StackLogo
                     key={index}
@@ -46,12 +48,12 @@ export const Project: React.FC<ProjectProps> = ({
             )}
           </div>
 
-          <section className="project-actions">
-            <div className="btn-container">
+          <section className={styles.actions}>
+            <div className={styles.buttons}>
               {urlDeployed && (
                 <a
                   rel="noopener noreferrer"
-                  className="text-button"
+                  className={styles.textButton}
                   target="_blank"
                   href={urlDeployed}
                 >
@@ -60,7 +62,7 @@ export const Project: React.FC<ProjectProps> = ({
               )}
 
               <a rel="noopener noreferrer" target="_blank" href={githubUrl}>
-                <button className="btn">View source code</button>
+                <Button>View source code</Button>
               </a>
             </div>
           </section>

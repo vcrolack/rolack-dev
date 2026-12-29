@@ -1,0 +1,28 @@
+/* Element defaults that apply to the whole site. No classes here. */
+* {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--color-text);
+}
+
+strong {
+  color: var(--color-accent);
+}
+
+hr {
+  border-color: var(--color-accent);
+}

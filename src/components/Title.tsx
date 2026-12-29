@@ -1,13 +1,10 @@
 import React from "react";
+import styles from "./Title.module.css";
 
 interface TitleProps {
   text: string;
 }
 
 export const Title: React.FC<TitleProps> = ({ text }) => {
-  return (
-    <>
-      <p className="font-size-title">{text}</p>
-    </>
-  );
+  return <p className={styles.title}>{text}</p>;
 };

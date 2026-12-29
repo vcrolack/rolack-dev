@@ -11,3 +11,4 @@ export * from "./Text";
 export * from "./Textarea";
 export * from "./Title";
 export * from "./BulletController";
+export * from "./Button";

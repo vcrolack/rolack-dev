@@ -1,25 +1,24 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { CompanyExperience } from "../../../interfaces/company-experience";
 import { CompanyCard } from "./company-card";
 import { NodeMarker } from "./node-maker";
+import styles from "./Timeline.module.css";
 
 interface TimelineProps {
   companies: CompanyExperience[];
 }
 
+/* Single column: the line and its nodes on the left, one card per company on the right */
 export const Timeline: React.FC<TimelineProps> = ({ companies }) => {
   return (
-    <section className="xp__timeline" aria-label="Experiencia cronológica">
-      <div className="xp__line" aria-hidden="true" />
-      {companies.map((company, i) => {
-        const side = i % 2 === 0 ? "left" : "right"; // alterna lados en desktop
-        return (
-          <div key={company.id} className={`xp__row xp__row--${side}`}>
-            <CompanyCard company={company} />
-            <NodeMarker />
-          </div>
-        );
-      })}
+    <section className={styles.timeline} aria-label="Work experience">
+      <div className={styles.line} aria-hidden="true" />
+      {companies.map((company) => (
+        <div key={company.id} className={styles.row}>
+          <NodeMarker />
+          <CompanyCard company={company} />
+        </div>
+      ))}
     </section>
   );
 };

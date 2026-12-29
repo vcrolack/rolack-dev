@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./Banner.module.css";
 
 interface BannerProps {
   image: string;
@@ -6,10 +7,8 @@ interface BannerProps {
 
 export const Banner: React.FC<BannerProps> = ({ image }) => {
   return (
-    <>
-      <div className="container-banner">
-        <img src={image} alt="An something" />
-      </div>
-    </>
+    <div className={styles.banner}>
+      <img src={image} alt="An something" />
+    </div>
   );
 };

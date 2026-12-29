@@ -1,13 +1,14 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import styles from "./Footer.module.css";
 
 export const Footer = () => {
   return (
-    <div className="footer">
-      <div className="footer-container">
-        <div className="description">
+    <div className={styles.footer}>
+      <div className={styles.content}>
+        <div className={styles.description}>
           <p>&copy;ROLACK DEV - {new Date().getFullYear()}</p>
         </div>
-        <div className="social-networks">
+        <div className={styles.social}>
           <a
             rel="noopener noreferrer"
             target="_blank"

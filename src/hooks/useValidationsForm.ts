@@ -7,7 +7,7 @@ export interface Errors {
 }
 
 export const useValidationsForm = (form: Form) => {
-  let errors: Errors = {};
+  const errors: Errors = {};
   const regexName = /^[A-Za-zÑñÁáÉéÍíÓóÚúÜü\s]+$/;
   const regexEmail = /^(\w+[/./-]?){1,}@[a-z]+[/.]\w{2,}$/;
   const regexMessage = /^.{1,255}$/;

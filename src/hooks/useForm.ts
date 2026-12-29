@@ -14,6 +14,11 @@ export interface MessageResponse {
   color?: string | null | undefined;
 }
 
+/* handleBlur reuses handleChange, so it takes both kinds of field event */
+type FieldEvent =
+  | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  | React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>;
+
 export const useForm = (
   initialForm: Form,
   validateForm: (form: Form) => Errors,
@@ -25,9 +30,7 @@ export const useForm = (
   const [messageResponse, setMessageResponse] = useState<MessageResponse>();
   const [isCaptchaValid, setIsCaptchaValid] = useState(false);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
+  const handleChange = (e: FieldEvent) => {
     const { name, value } = e.target;
 
     setForm({
@@ -36,7 +39,9 @@ export const useForm = (
     });
   };
 
-  const handleBlur = (e: any) => {
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     handleChange(e);
     setErrors(validateForm(form));
   };
@@ -52,19 +57,19 @@ export const useForm = (
     );
   };
 
-  const sendEmail = (sendForm: any, target: any) => {
+  const sendEmail = (formElement: HTMLFormElement) => {
     emailjs
       .sendForm(
         import.meta.env.VITE_EMAIL_SERVICE!,
         import.meta.env.VITE_TEMPLATE_ID!,
-        sendForm.current,
+        formElement,
         import.meta.env.VITE_PUBLIC_KEY!,
       )
       .then(
         () => {
           setLoading(false);
           setResponse(true);
-          target.reset();
+          formElement.reset();
           setForm({
             name: "",
             email: "",
@@ -73,7 +78,7 @@ export const useForm = (
 
           setMessageResponse({
             message: "Message sent successfully",
-            color: "#91CB00",
+            color: "var(--color-accent)",
           });
 
           setTimeout(() => {
@@ -86,10 +91,10 @@ export const useForm = (
           setResponse(true);
           setMessageResponse({
             message: "An error has occurred",
-            color: "#DC3545",
+            color: "var(--color-danger)",
           });
 
-          target.reset();
+          formElement.reset();
           form.message = "";
 
           setTimeout(() => {
@@ -102,13 +107,17 @@ export const useForm = (
       });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>, sendForm: any) => {
+  const handleSubmit = (
+    e: React.FormEvent<HTMLFormElement>,
+    sendForm: React.RefObject<HTMLFormElement | null>,
+  ) => {
     e.preventDefault();
     setErrors(validateForm(form));
 
-    if (Object.keys(errors).length === 0) {
+    const formElement = sendForm.current;
+    if (Object.keys(errors).length === 0 && formElement) {
       setLoading(true);
-      sendEmail(sendForm, e.target);
+      sendEmail(formElement);
     }
   };
 

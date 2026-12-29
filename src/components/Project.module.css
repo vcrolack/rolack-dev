@@ -1,0 +1,89 @@
+.card {
+  composes: surface from "../styles/surface.module.css";
+  width: 80%;
+  height: auto;
+  min-height: 550px;
+  overflow: hidden; /* clips the screenshot to the card's rounded corners */
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.detail {
+  width: 100%;
+  display: flex;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  width: 100%;
+}
+
+.title {
+  padding: 0 50px 0 50px;
+  font-size: 30px;
+  color: var(--color-accent);
+  text-align: start;
+}
+
+.description {
+  padding: 0 50px 0 50px;
+  padding-bottom: 20px;
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.actions {
+  width: 100%;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+}
+
+.buttons a {
+  margin-bottom: 30px;
+}
+
+.textButton {
+  text-decoration: none;
+}
+
+.textButton:hover {
+  text-decoration: underline;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .card {
+    width: 70%;
+    padding-bottom: 20px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .card {
+    width: 90%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+}

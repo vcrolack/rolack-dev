@@ -1,0 +1,10 @@
+/* Size comes from the width/height props (inline style) */
+.logo {
+  margin: 10px;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 10px;
+}

@@ -2,14 +2,15 @@ import React from "react";
 
 import { Title } from "@components/";
 import { Frontend, Backend, Tools } from ".";
+import styles from "./Technologies.module.css";
 
 export const Technologies = () => {
   return (
-    <section id="my-stack">
-      <div className="container-title">
+    <section id="my-stack" className={styles.section}>
+      <div className="section-title">
         <Title text="MY STACK" />
       </div>
-      <div id="technologies" className="container-stack">
+      <div id="technologies" className={styles.stack}>
         <Frontend />
 
         <Backend />

@@ -1,0 +1,63 @@
+/*
+ * Design tokens: the single source of truth for colors, type, radii,
+ * shadows and motion. Use these variables instead of raw values.
+ *
+ * Breakpoints live in breakpoints.ts (CSS variables don't work inside @media):
+ *   mobile  <= 767px
+ *   tablet  768px – 1023px
+ *   desktop >= 1024px
+ */
+:root {
+  /* Brand */
+  --color-accent: #91cb00;
+  --color-danger: #dc3545;
+
+  /* Surfaces */
+  --color-bg: #272727;
+  --color-surface: #1a1a1a;
+  --color-inset: rgba(255, 255, 255, 0.025); /* panels nested in a surface */
+
+  /* Glass (translucent, blurred surfaces such as the floating header) */
+  --color-glass: rgba(26, 26, 26, 0.6);
+  --color-glass-fallback: rgba(26, 26, 26, 0.95);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  --blur-glass: 16px;
+
+  /* Text */
+  --color-text: #fff;
+  --color-text-muted: #9aa3ad;
+
+  /* Experience timeline */
+  --color-timeline-line: #4d4e4e;
+  --color-timeline-logo-bg: #0b0d10;
+
+  /* Typography */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --font-mono: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 30px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.25);
+
+  /* Surfaces (cards and panels, see surface.module.css) */
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 120px);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-accent-glow: 0px 2px 10px -1px var(--color-accent);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 450ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./StackLogo.module.css";
 
 interface StackLogoProps {
   logo: string;
@@ -14,7 +15,7 @@ export const StackLogo: React.FC<StackLogoProps> = ({
   height = "70px",
 }) => {
   return (
-    <div className="stack-logo" style={{ width, height }}>
+    <div className={styles.logo} style={{ width, height }}>
       {page ? (
         <a rel="noopener noreferrer" target="_blank" href={page}>
           <img src={logo} alt="It's a logo." />
