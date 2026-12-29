@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./Field.module.css";
 
 interface InputProps {
   labelText: string;
@@ -22,30 +23,20 @@ export const Input: React.FC<InputProps> = ({
   placeholder,
 }) => {
   return (
-    (isRequired && (
-      <div className="container-input">
-        <label htmlFor="">{labelText}</label>
-        <input
-          placeholder={placeholder}
-          onChange={onChange}
-          onBlur={onBlur}
-          required
-          name={name}
-          type={type}
-          value={value}
-        />
-      </div>
-    )) || (
-      <div className="container-input">
-        <label htmlFor="">{labelText}</label>
-        <input
-          onChange={onChange}
-          onBlur={onBlur}
-          name={name}
-          type={type}
-          value={value}
-        />
-      </div>
-    )
+    <div className={styles.field}>
+      <label className={styles.label} htmlFor="">
+        {labelText}
+      </label>
+      <input
+        className={styles.input}
+        placeholder={placeholder}
+        onChange={onChange}
+        onBlur={onBlur}
+        required={isRequired}
+        name={name}
+        type={type}
+        value={value}
+      />
+    </div>
   );
 };

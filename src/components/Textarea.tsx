@@ -1,4 +1,5 @@
 import React from "react";
+import styles from "./Field.module.css";
 
 interface TextareaProps
   extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -18,32 +19,21 @@ export const Textarea: React.FC<TextareaProps> = ({
   placeholder,
 }) => {
   return (
-    (isRequired && (
-      <div className="container-input">
-        <label htmlFor="">{labelText}</label>
-        <textarea
-          placeholder={placeholder}
-          name={name}
-          rows={rows}
-          cols={cols}
-          onChange={onChange}
-          onBlur={onBlur}
-          value={value}
-          required
-        ></textarea>
-      </div>
-    )) || (
-      <div className="container-input">
-        <label htmlFor="">{labelText}</label>
-        <textarea
-          name={name}
-          rows={rows}
-          cols={cols}
-          onChange={onChange}
-          onBlur={onBlur}
-          value={value}
-        ></textarea>
-      </div>
-    )
+    <div className={styles.field}>
+      <label className={styles.label} htmlFor="">
+        {labelText}
+      </label>
+      <textarea
+        className={styles.textarea}
+        placeholder={placeholder}
+        name={name}
+        rows={rows}
+        cols={cols}
+        onChange={onChange}
+        onBlur={onBlur}
+        value={value}
+        required={isRequired}
+      ></textarea>
+    </div>
   );
 };
