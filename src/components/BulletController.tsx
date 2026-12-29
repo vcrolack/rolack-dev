@@ -9,10 +9,13 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./BulletController.module.css";
 
 interface BulletControllerProps {
-  data: any[];
+  data: Array<{ id: React.Key }>;
   activeCard: number;
   setActiveCard: React.Dispatch<React.SetStateAction<number>>;
-  refs: any;
+  refs: {
+    containerRef: React.RefObject<HTMLDivElement | null>;
+    cardsRef: React.RefObject<(HTMLDivElement | null)[]>;
+  };
 }
 
 export const BulletController: React.FC<BulletControllerProps> = ({
@@ -27,12 +30,12 @@ export const BulletController: React.FC<BulletControllerProps> = ({
     const nextIndex = (activeCard + 1) % data.length;
     setActiveCard(nextIndex);
 
-    if (cardsRef.current[nextIndex]) {
+    const card = cardsRef.current?.[nextIndex];
+    const container = containerRef.current;
+    if (card && container) {
       const scrollPosition =
-        cardsRef.current[nextIndex].offsetLeft -
-        containerRef.current.offsetWidth / 2 +
-        cardsRef.current[nextIndex].offsetWidth / 2;
-      containerRef.current.scrollLeft = scrollPosition;
+        card.offsetLeft - container.offsetWidth / 2 + card.offsetWidth / 2;
+      container.scrollLeft = scrollPosition;
     }
   };
 

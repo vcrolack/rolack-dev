@@ -43,7 +43,7 @@ export const EXPERIENCE: CompanyExperience[] = [
         end: "2026-06",
         description: [
           "As an Experienced Consultant, my focus evolved toward the consolidation, maintenance, and scalability of technical solutions, acting as a technical point of contact within the client’s ecosystem, particularly in Frontend development.",
-          <h3>Responsibilities & Impact:</h3>,
+          <h3 key="responsibilities">Responsibilities & Impact:</h3>,
           <>
             <strong>Architectural Evolution & Implementation:</strong>{" "}
             Responsible for defining and establishing technical guidelines

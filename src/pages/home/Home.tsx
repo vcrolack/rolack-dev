@@ -38,7 +38,7 @@ export const Home = () => {
                   I am a Senior Full Stack Developer with 5 years of experience
                   designing and implementing robust, scalable, and future-proof
                   software solutions. My development philosophy rests on a
-                  simple premise: software shouldn't just work today; it must be
+                  simple premise: software shouldn&apos;t just work today; it must be
                   mature and resilient enough to scale long-term without
                   introducing technical debt.
                 </p>

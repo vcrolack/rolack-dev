@@ -9,7 +9,7 @@ interface InputProps {
   isRequired: boolean;
   value: string;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onBlur: (event: React.FocusEvent<HTMLElement>) => void;
+  onBlur: (event: React.FocusEvent<HTMLInputElement>) => void;
   placeholder: string;
   error?: string | null;
 }

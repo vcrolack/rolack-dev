@@ -56,3 +56,5 @@ export const ExperienceCard = React.forwardRef<
     </div>
   );
 });
+
+ExperienceCard.displayName = "ExperienceCard";
