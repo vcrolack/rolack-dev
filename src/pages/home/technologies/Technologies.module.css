@@ -7,10 +7,9 @@
 }
 
 .stack {
+  composes: surface from "../../../styles/surface.module.css";
   width: 70%;
   height: auto;
-  background-color: var(--color-surface-translucent);
-  border-radius: var(--radius-sm);
   padding: 30px;
 }
 
@@ -25,12 +24,11 @@
 }
 
 .group {
+  composes: inset from "../../../styles/surface.module.css";
   width: 50%;
-  border-radius: var(--radius-sm);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  background-color: var(--color-surface-translucent);
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {

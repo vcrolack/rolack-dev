@@ -8,11 +8,11 @@
 }
 
 .card {
+  composes: surface from "../../styles/surface.module.css";
   width: 75%;
   height: auto;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
   display: flex;
+  overflow: hidden; /* clips the photo to the card's rounded corners */
 }
 
 .photo {
@@ -21,8 +21,7 @@
 }
 
 .photo img {
-  border-top-left-radius: var(--radius-sm);
-  border-bottom-left-radius: var(--radius-sm);
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -80,13 +79,6 @@
 
   .photo {
     width: 100%;
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
-  }
-
-  .photo img {
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
   }
 
   .aboutMe {
@@ -110,13 +102,6 @@
 
   .photo {
     width: 100%;
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
-  }
-
-  .photo img {
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
   }
 
   .aboutMe {

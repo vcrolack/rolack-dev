@@ -1,25 +1,28 @@
 .card {
+  composes: surface from "../../../styles/surface.module.css";
   width: 70rem;
   height: auto;
   margin: 40px 50px 40px 50px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface-raised);
   display: flex;
-  box-shadow: var(--shadow-accent-glow);
-  transition: transform 1s ease-in-out;
+  overflow: hidden; /* clips the company logo to the card's rounded corners */
+  transition:
+    transform 1s ease-in-out,
+    box-shadow 1s ease-in-out;
 }
 
 /* Applies to every image in the card: company logo and technology logos */
 .card img {
-  border-top-left-radius: var(--radius-sm);
-  border-bottom-left-radius: var(--radius-sm);
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.active {
+/* Only the card in focus gets the accent glow */
+.card.active {
   transform: scale(1.1);
+  box-shadow:
+    var(--surface-highlight),
+    var(--shadow-accent-glow);
 }
 
 .workplaceImage {
@@ -47,19 +50,10 @@
   justify-content: center;
 }
 
-.technologies img {
-  border-radius: 0;
-}
-
 @media screen and (min-width: 768px) and (max-width: 1023px) {
   .card {
     width: 100%;
     display: block;
-  }
-
-  .card img {
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
   }
 
   .content {
@@ -75,11 +69,6 @@
   .card {
     width: 90%;
     display: block;
-  }
-
-  .card img {
-    border-top-right-radius: var(--radius-sm);
-    border-bottom-left-radius: 0;
   }
 
   .content {

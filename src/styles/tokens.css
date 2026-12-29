@@ -16,8 +16,7 @@
   /* Surfaces */
   --color-bg: #272727;
   --color-surface: #1a1a1a;
-  --color-surface-translucent: rgba(26, 26, 26, 0.6);
-  --color-surface-raised: #202020;
+  --color-inset: rgba(255, 255, 255, 0.025); /* panels nested in a surface */
 
   /* Glass (translucent, blurred surfaces such as the floating header) */
   --color-glass: rgba(26, 26, 26, 0.6);
@@ -29,14 +28,8 @@
   --color-text: #fff;
   --color-text-muted: #9aa3ad;
 
-  /* Experience timeline (cool-tinted greys, pending unification with surfaces) */
-  --color-timeline-text: #e8edf2;
+  /* Experience timeline */
   --color-timeline-line: #4d4e4e;
-  --color-timeline-card: #1a1d22;
-  --color-timeline-card-border: #242a31;
-  --color-timeline-role: #12151a;
-  --color-timeline-role-border: #232831;
-  --color-timeline-tag-border: #2b3038;
   --color-timeline-logo-bg: #0b0d10;
 
   /* Typography */
@@ -50,11 +43,16 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 30px;
+  --radius-card: 20px;
   --radius-pill: 999px;
 
   /* Shadows */
   --shadow-floating: 0 10px 30px rgba(0, 0, 0, 0.35);
   --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.25);
+
+  /* Surfaces (cards and panels, see surface.module.css) */
+  --surface-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 120px);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --shadow-accent-glow: 0px 2px 10px -1px var(--color-accent);
 
   /* Motion */

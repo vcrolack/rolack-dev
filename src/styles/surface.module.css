@@ -1,0 +1,19 @@
+/*
+ * Shared look for cards and panels, matching the floating header:
+ * hairline translucent border, soft top highlight and one radius.
+ * Use it from a module with:  composes: surface from "<relative path>/styles/surface.module.css";
+ * Don't redeclare border, border-radius, background or box-shadow on a class that composes it.
+ */
+.surface {
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-card);
+  background: var(--surface-sheen), var(--color-surface);
+  box-shadow: var(--surface-highlight), var(--shadow-card);
+}
+
+/* Panels nested inside a surface: lighter fill, no shadow */
+.inset {
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-inset);
+}
