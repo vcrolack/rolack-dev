@@ -7,9 +7,11 @@ import {
   XD,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import { useI18n } from "@/i18n";
 import styles from "./Technologies.module.css";
 
 export const Tools = () => {
+  const { t } = useI18n();
   const stack = [
     { logo: VSCode, page: "https://code.visualstudio.com/" },
     { logo: Postman, page: "https://www.postman.com/" },
@@ -21,7 +23,7 @@ export const Tools = () => {
 
   return (
     <>
-      <h2>Tools</h2>
+      <h2>{t.stack.tools}</h2>
       <div className={styles.row}>
         <div className={styles.group}>
           {stack.map((tech, index) => (

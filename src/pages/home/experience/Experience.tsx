@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Title, BulletController } from "@components/";
 import { experienceData, ExperienceCard } from ".";
+import { useI18n } from "@/i18n";
+import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Experience.module.css";
 
 export const Experience = () => {
+  const { t } = useI18n();
   const [activeCard, setActiveCard] = useState<number>(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -34,7 +37,7 @@ export const Experience = () => {
   return (
     <section id="experience" className={styles.experience}>
       <div className="section-title">
-        <Title text="E X P E R I E N C E" />
+        <Title text={letterSpaced(t.experience.title)} />
       </div>
       <div className={styles.track} ref={containerRef}>
         <div className={styles.cards}>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import emailjs from "@emailjs/browser";
-import { Errors } from "./useValidationsForm";
+import { Errors } from "./validateContactForm";
 
 export interface Form {
   name: string;
@@ -15,6 +15,12 @@ export interface MessageResponse {
 }
 
 /* handleBlur reuses handleChange, so it takes both kinds of field event */
+/** Feedback shown after sending, in the current language. */
+export interface SendMessages {
+  sent: string;
+  failed: string;
+}
+
 type FieldEvent =
   | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   | React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>;
@@ -22,6 +28,7 @@ type FieldEvent =
 export const useForm = (
   initialForm: Form,
   validateForm: (form: Form) => Errors,
+  sendMessages: SendMessages,
 ) => {
   const [form, setForm] = useState<Form>(initialForm);
   const [errors, setErrors] = useState<Errors>({});
@@ -77,7 +84,7 @@ export const useForm = (
           });
 
           setMessageResponse({
-            message: "Message sent successfully",
+            message: sendMessages.sent,
             color: "var(--color-accent)",
           });
 
@@ -90,7 +97,7 @@ export const useForm = (
           setLoading(false);
           setResponse(true);
           setMessageResponse({
-            message: "An error has occurred",
+            message: sendMessages.failed,
             color: "var(--color-danger)",
           });
 

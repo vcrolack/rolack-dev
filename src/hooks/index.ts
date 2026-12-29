@@ -1,3 +1,3 @@
 export * from './useForm';
 export * from './useScreenSize';
-export * from './useValidationsForm';
+export * from './validateContactForm';

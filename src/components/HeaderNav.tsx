@@ -3,14 +3,16 @@ import { NavLink } from "react-router-dom";
 import logo from "@assets/img/nav-logo/logo-buenoo.svg";
 
 import { useScreenSize } from "@hooks/useScreenSize";
+import { useI18n, type Dictionary } from "@/i18n";
 import { cx } from "@/utils/cx";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import styles from "./HeaderNav.module.css";
 
-const LINKS = [
-  { to: "/home", label: "Home" },
-  { to: "/experience", label: "Experience" },
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/contact", label: "Contact" },
+const LINKS: { path: string; label: keyof Dictionary["nav"] }[] = [
+  { path: "/home", label: "home" },
+  { path: "/experience", label: "experience" },
+  { path: "/portfolio", label: "portfolio" },
+  { path: "/contact", label: "contact" },
 ];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -19,10 +21,16 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 export const HeaderNav = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isMobile } = useScreenSize();
+  const { t, localePath } = useI18n();
+
+  const links = LINKS.map(({ path, label }) => ({
+    to: localePath(path),
+    label: t.nav[label],
+  }));
 
   const logoBlock = (
     <div className={styles.logo}>
-      <img src={logo} alt="logo header" />
+      <img src={logo} alt={t.nav.logoAlt} />
     </div>
   );
 
@@ -33,7 +41,7 @@ export const HeaderNav = () => {
           {logoBlock}
           <nav>
             <ul>
-              {LINKS.map(({ to, label }) => (
+              {links.map(({ to, label }) => (
                 <li key={to}>
                   <NavLink to={to} className={linkClass}>
                     {label}
@@ -42,6 +50,7 @@ export const HeaderNav = () => {
               ))}
             </ul>
           </nav>
+          <LanguageSwitcher className={styles.language} />
         </>
       )}
 
@@ -53,7 +62,7 @@ export const HeaderNav = () => {
               type="button"
               className={cx(styles.burgerButton, isMenuOpen && styles.open)}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
@@ -67,7 +76,7 @@ export const HeaderNav = () => {
             className={cx(styles.menu, isMenuOpen && styles.menuOpen)}
           >
             <ul>
-              {LINKS.map(({ to, label }, index) => (
+              {links.map(({ to, label }, index) => (
                 <Fragment key={to}>
                   {index > 0 && <hr />}
                   <li style={{ "--i": index } as CSSProperties}>
@@ -82,6 +91,9 @@ export const HeaderNav = () => {
                 </Fragment>
               ))}
             </ul>
+            <div className={styles.menuLanguage}>
+              <LanguageSwitcher onSelect={() => setIsMenuOpen(false)} />
+            </div>
           </div>
         </>
       )}

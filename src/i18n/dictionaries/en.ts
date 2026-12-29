@@ -1,0 +1,95 @@
+/**
+ * English UI strings: the reference dictionary. Its shape defines the
+ * Dictionary type, so every other language must provide the same keys.
+ * Strings that need a value are functions, so each language can place it.
+ */
+export const en = {
+  meta: {
+    title: "Rolack Dev | Víctor Rolack, Senior Full Stack Developer",
+    description:
+      "Portfolio of Víctor Rolack, Senior Full Stack Developer: experience, projects and contact.",
+  },
+  nav: {
+    home: "Home",
+    experience: "Experience",
+    portfolio: "Portfolio",
+    contact: "Contact",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    logoAlt: "Rolack Dev logo",
+  },
+  languageSwitcher: {
+    label: "Language",
+  },
+  home: {
+    welcome: "Welcome",
+    resume: "My resume",
+  },
+  stack: {
+    title: "MY STACK",
+    frontend: "Front-end",
+    backend: "Back-end",
+    tools: "Tools",
+  },
+  experience: {
+    title: "Experience",
+    timelineLabel: "Work experience",
+    rolesAt: (company: string) => `Roles at ${company}`,
+    logoAlt: (company: string) => `${company} logo`,
+    showDetails: "Show details",
+    hideDetails: "Hide details",
+    current: "current",
+    card: {
+      position: "Position",
+      jobDescription: "Job description",
+      startedIn: "Started in",
+      endedIn: "Ended in",
+      technologies: "Technologies used",
+    },
+  },
+  portfolio: {
+    title: "Portfolio",
+    filters: {
+      all: "All",
+      frontend: "Front-end",
+      backend: "Back-end",
+      others: "Others",
+    },
+    deployedSite: "deployed site",
+    sourceCode: "View source code",
+    imageAlt: (project: string) => `Screenshot of ${project}`,
+  },
+  services: {
+    title: "Services",
+  },
+  contact: {
+    heading: "Do you have a project in mind?",
+    title: "Contact me",
+    labels: {
+      name: "Name",
+      email: "Email",
+      message: "Message",
+    },
+    placeholders: {
+      name: "Josh",
+      email: "example@example.com",
+      message: "Hi, I'm ...",
+    },
+    send: "Send",
+    sent: "Message sent successfully",
+    failed: "An error has occurred",
+    unexpectedError: "Unexpected error",
+    errors: {
+      nameRequired: "Name is required",
+      nameInvalid: "Name only accepts letters and spaces",
+      nameTooLong: (max: number) => `Name can't be longer than ${max} characters`,
+      emailRequired: "Email is required",
+      emailInvalid: "Write a valid email",
+      messageRequired: "Message is required",
+      messageTooLong: (max: number) =>
+        `Message can't be longer than ${max} characters`,
+    },
+  },
+};
+
+export type Dictionary = typeof en;

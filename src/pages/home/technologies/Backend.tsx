@@ -17,10 +17,12 @@ import {
   Gcp,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
+import { useI18n } from "@/i18n";
 import styles from "./Technologies.module.css";
 import { Stack } from "../../../interfaces/stack";
 
 export const Backend = () => {
+  const { t } = useI18n();
   const stack: Stack[] = [
     { logo: NodeJS, page: "https://nodejs.org/en/" },
     { logo: ExpressJS, page: "https://expressjs.com/" },
@@ -45,7 +47,7 @@ export const Backend = () => {
 
   return (
     <>
-      <h2>Back-end</h2>
+      <h2>{t.stack.backend}</h2>
       <div className={styles.row}>
         <div className={styles.group}>
           {stack.map((tech, index) => (

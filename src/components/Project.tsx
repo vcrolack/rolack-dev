@@ -3,6 +3,7 @@ import { Title } from "./Title";
 import { Text } from "./Text";
 import { StackLogo } from "./StackLogo";
 import { Button } from "./Button";
+import { useI18n } from "@/i18n";
 import styles from "./Project.module.css";
 
 interface ProjectProps {
@@ -22,11 +23,13 @@ export const Project: React.FC<ProjectProps> = ({
   stack,
   urlDeployed,
 }) => {
+  const { t } = useI18n();
+
   return (
     <div className={styles.card}>
       <div id="container-detail-project-card" className={styles.detail}>
         <div className={styles.image}>
-          <img src={img} alt="An  about the project" />
+          <img src={img} alt={t.portfolio.imageAlt(name)} />
         </div>
         <div className={styles.info}>
           <div className={styles.title}>
@@ -57,12 +60,12 @@ export const Project: React.FC<ProjectProps> = ({
                   target="_blank"
                   href={urlDeployed}
                 >
-                  deployed site
+                  {t.portfolio.deployedSite}
                 </a>
               )}
 
               <a rel="noopener noreferrer" target="_blank" href={githubUrl}>
-                <Button>View source code</Button>
+                <Button>{t.portfolio.sourceCode}</Button>
               </a>
             </div>
           </section>
