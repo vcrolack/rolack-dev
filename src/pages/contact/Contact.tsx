@@ -124,7 +124,7 @@ export const Contact = () => {
               <div className="submit-container">
                 <button
                   disabled={loading || !isFormValid() || !isCaptchaValid}
-                  className={`btn ${!isFormValid() || !isCaptchaValid ? "btn-disabled" : ""}`}
+                  className="btn"
                   type="submit"
                 >
                   Send
