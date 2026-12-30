@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import emailjs from "@emailjs/browser";
+import type ReCAPTCHA from "react-google-recaptcha";
 import { Errors } from "./validateContactForm";
 
 export interface Form {
@@ -36,6 +37,13 @@ export const useForm = (
   const [response, setResponse] = useState<boolean | null>(null);
   const [messageResponse, setMessageResponse] = useState<MessageResponse>();
   const [isCaptchaValid, setIsCaptchaValid] = useState(false);
+  /* A reCAPTCHA token is good for one send only */
+  const captchaRef = useRef<ReCAPTCHA | null>(null);
+
+  const resetCaptcha = () => {
+    captchaRef.current?.reset();
+    setIsCaptchaValid(false);
+  };
 
   const handleChange = (e: FieldEvent) => {
     const { name, value } = e.target;
@@ -49,8 +57,11 @@ export const useForm = (
   const handleBlur = (
     e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    handleChange(e);
-    setErrors(validateForm(form));
+    const { name, value } = e.target;
+    const nextForm = { ...form, [name]: value };
+
+    setForm(nextForm);
+    setErrors(validateForm(nextForm));
   };
 
   const isFormValid = () => {
@@ -76,6 +87,7 @@ export const useForm = (
         () => {
           setLoading(false);
           setResponse(true);
+          resetCaptcha();
           formElement.reset();
           setForm({
             name: "",
@@ -100,9 +112,8 @@ export const useForm = (
             message: sendMessages.failed,
             color: "var(--color-danger)",
           });
-
-          formElement.reset();
-          form.message = "";
+          /* Keep what was typed, so it can be sent again */
+          resetCaptcha();
 
           setTimeout(() => {
             setResponse(false);
@@ -119,10 +130,13 @@ export const useForm = (
     sendForm: React.RefObject<HTMLFormElement | null>,
   ) => {
     e.preventDefault();
-    setErrors(validateForm(form));
+    /* Check the errors of this validation: the errors state only updates
+       on the next render */
+    const nextErrors = validateForm(form);
+    setErrors(nextErrors);
 
     const formElement = sendForm.current;
-    if (Object.keys(errors).length === 0 && formElement) {
+    if (Object.keys(nextErrors).length === 0 && formElement) {
       setLoading(true);
       sendEmail(formElement);
     }
@@ -135,6 +149,7 @@ export const useForm = (
     response,
     messageResponse,
     isCaptchaValid,
+    captchaRef,
     handleChange,
     handleBlur,
     handleSubmit,
