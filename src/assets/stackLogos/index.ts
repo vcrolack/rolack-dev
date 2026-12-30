@@ -3,14 +3,11 @@ import Sass from "./../../assets/stackLogos/Sass.svg";
 import ReactLogo from "./../../assets/stackLogos/ReactLogo.svg";
 import Bootstrap from "./../../assets/stackLogos/Bootstrap.svg";
 import Python from "./../../assets/stackLogos/Python.svg";
-import Django from "./../../assets/stackLogos/Django.svg";
 import MySQL from "./../../assets/stackLogos/MySQL.svg";
 import SQLServer from "./../../assets/stackLogos/SQLServer.svg";
 import NodeJS from "./../../assets/stackLogos/NodeJS.svg";
 import Angular from "./../../assets/stackLogos/Angular.svg";
 import Redux from "./../../assets/stackLogos/Redux.svg";
-import Dart from "./../../assets/stackLogos/Dart.svg";
-import Flutter from "./../../assets/stackLogos/Flutter.svg";
 import Html5 from "./../../assets/stackLogos/Html5.svg";
 import Css from "./../../assets/stackLogos/Css.svg";
 import JavaScript from "./../../assets/stackLogos/JavaScript.svg";
@@ -28,10 +25,8 @@ import AWS from "./../../assets/stackLogos/AWS.svg";
 import VSCode from "./../../assets/stackLogos/VSCode.svg";
 import Postman from "./../../assets/stackLogos/Postman.svg";
 import Figma from "./../../assets/stackLogos/Figma.svg";
-import XD from "./../../assets/stackLogos/XD.svg";
 import Jira from "./../../assets/stackLogos/Jira.svg";
 import Git from "./../../assets/stackLogos/Git.svg";
-import Azure from "./../../assets/stackLogos/Azure.svg";
 import Zod from "./../../assets/stackLogos/Zod.svg";
 import DiscordJS from "./../stackLogos/DiscordJS.svg";
 import Gcp from "./../../assets/stackLogos/Gcp.svg";
@@ -48,12 +43,9 @@ export {
   Angular,
   Bootstrap,
   Python,
-  Django,
   MySQL,
   SQLServer,
   NodeJS,
-  Dart,
-  Flutter,
   Html5,
   Css,
   JavaScript,
@@ -71,10 +63,8 @@ export {
   VSCode,
   Postman,
   Figma,
-  XD,
   Jira,
   Git,
-  Azure,
   Zod,
   DiscordJS,
   Gcp,

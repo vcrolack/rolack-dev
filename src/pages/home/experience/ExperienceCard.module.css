@@ -29,6 +29,22 @@
   width: 50%;
 }
 
+/* Companies without a logo show their name in its place */
+.logoFallback {
+  height: 100%;
+  min-height: 240px;
+  box-sizing: border-box;
+  background-color: var(--color-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--color-accent);
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
 .content {
   width: 50%;
   padding: 0 50px 0 50px;
@@ -47,6 +63,7 @@
 .technologies {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
 }
 

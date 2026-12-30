@@ -55,9 +55,13 @@ export const es: Dictionary = {
     deployedSite: "ver sitio",
     sourceCode: "Ver código fuente",
     imageAlt: (project) => `Captura de ${project}`,
-  },
-  services: {
-    title: "Servicios",
+    caseStudy: {
+      eyebrow: "Caso de estudio",
+      challenge: "El desafío",
+      approach: "Lo que hice",
+      outcome: "El resultado",
+      technologies: "Tecnologías",
+    },
   },
   contact: {
     heading: "¿Tienes un proyecto en mente?",

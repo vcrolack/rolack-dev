@@ -1,15 +1,14 @@
 import { CompanyExperience } from "../../../interfaces/company-experience";
 import { cx } from "@/utils/cx";
 import { useI18n } from "@/i18n";
+import { byRecency } from "../utils/roles";
 import { RoleItem } from "./role-item";
 import styles from "./Timeline.module.css";
 
 export function CompanyCard({ company }: { company: CompanyExperience }) {
   const { t, localize } = useI18n();
   const { company: companyName, website, location, logoUrl, roles } = company;
-  const sortedRoles = roles
-    .slice()
-    .sort((a, b) => new Date(b.start).getTime() - new Date(a.start).getTime());
+  const sortedRoles = byRecency(roles);
 
   return (
     <article className={styles.company} aria-label={companyName}>

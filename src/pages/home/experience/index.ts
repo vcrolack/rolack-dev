@@ -1,3 +1,2 @@
-export * from './Experience';
-export * from './experienceData';
-export * from './ExperienceCard';
+export * from "./Experience";
+export * from "./ExperienceCard";

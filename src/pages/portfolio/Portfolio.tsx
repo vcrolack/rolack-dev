@@ -5,6 +5,7 @@ import { cx } from "@/utils/cx";
 import { useI18n, type Dictionary } from "@/i18n";
 import { letterSpaced } from "@/utils/letterSpaced";
 import { projects, areas as filters, AreaKey } from "./projects";
+import { CaseStudy } from "./components/CaseStudy/CaseStudy";
 import styles from "./Portfolio.module.css";
 
 const FILTER_BUTTONS: {
@@ -29,6 +30,7 @@ export const Portfolio = () => {
       <Banner image={bannerHome} />
       <div className={styles.header}>
         <h2>{letterSpaced(t.portfolio.title)}</h2>
+        <CaseStudy />
         <div className={styles.filters}>
           {FILTER_BUTTONS.map(({ filter, label }) => (
             <p
