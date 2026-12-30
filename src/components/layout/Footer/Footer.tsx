@@ -1,3 +1,4 @@
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styles from "./Footer.module.css";
 
@@ -14,14 +15,14 @@ export const Footer = () => {
             target="_blank"
             href="https://github.com/vcrolack"
           >
-            <FontAwesomeIcon size="3x" icon={["fab", "github"]} />
+            <FontAwesomeIcon size="3x" icon={faGithub} />
           </a>
           <a
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.linkedin.com/in/rolack-victor/"
           >
-            <FontAwesomeIcon size="3x" icon={["fab", "linkedin"]} />
+            <FontAwesomeIcon size="3x" icon={faLinkedin} />
           </a>
         </div>
       </div>

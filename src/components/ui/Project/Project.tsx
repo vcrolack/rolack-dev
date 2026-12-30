@@ -2,7 +2,7 @@ import React from "react";
 import { Title } from "../Title/Title";
 import { Text } from "../Text/Text";
 import { StackLogo } from "../StackLogo/StackLogo";
-import { Button } from "../../input/Button/Button";
+import { ButtonLink } from "../../input/Button/Button";
 import { useI18n } from "@/i18n";
 import styles from "./Project.module.css";
 
@@ -64,9 +64,13 @@ export const Project: React.FC<ProjectProps> = ({
                 </a>
               )}
 
-              <a rel="noopener noreferrer" target="_blank" href={githubUrl}>
-                <Button>{t.portfolio.sourceCode}</Button>
-              </a>
+              <ButtonLink
+                rel="noopener noreferrer"
+                target="_blank"
+                href={githubUrl}
+              >
+                {t.portfolio.sourceCode}
+              </ButtonLink>
             </div>
           </section>
         </div>

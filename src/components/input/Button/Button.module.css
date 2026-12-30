@@ -10,6 +10,15 @@
   transition: all linear var(--duration-fast);
 }
 
+/* ButtonLink: an <a> with the same box and text as a <button> */
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: ButtonText;
+  text-decoration: none;
+}
+
 .button:not(:disabled):hover {
   background-color: var(--color-bg);
   color: var(--color-accent);
