@@ -1,0 +1,8 @@
+{
+  /* The build side, which runs in Node: Vite config, its plugins and tests */
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts", "vite"]
+}

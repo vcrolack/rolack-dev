@@ -1,6 +1,6 @@
 import type { Plugin } from "vite";
 
-import { LANGS, localizePath } from "../src/i18n/config";
+import { LANGS, localizePath } from "../src/i18n/config.ts";
 import {
   META_PATHS,
   OG_IMAGE,
@@ -8,7 +8,7 @@ import {
   SITE_URL,
   pageMeta,
   type PageMeta,
-} from "../src/i18n/meta";
+} from "../src/i18n/meta.ts";
 
 /*
  * Link previews (LinkedIn, WhatsApp, Slack...) come from the HTML the server
