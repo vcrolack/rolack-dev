@@ -1,6 +1,6 @@
 import React from "react";
 import { cx } from "@/utils/cx";
-import styles from "./Field.module.css";
+import styles from "../Field.module.css";
 
 interface InputProps {
   labelText: string;

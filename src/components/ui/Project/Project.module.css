@@ -1,5 +1,5 @@
 .card {
-  composes: surface from "../styles/surface.module.css";
+  composes: surface from "../../../styles/surface.module.css";
   width: 80%;
   height: auto;
   min-height: 550px;

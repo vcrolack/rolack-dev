@@ -1,8 +1,8 @@
 import React from "react";
-import { Title } from "./Title";
-import { Text } from "./Text";
-import { StackLogo } from "./StackLogo";
-import { Button } from "./Button";
+import { Title } from "../Title/Title";
+import { Text } from "../Text/Text";
+import { StackLogo } from "../StackLogo/StackLogo";
+import { Button } from "../../input/Button/Button";
 import { useI18n } from "@/i18n";
 import styles from "./Project.module.css";
 

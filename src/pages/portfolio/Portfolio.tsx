@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Banner } from "@components/Banner";
-import { Project } from "@components/Project";
+import { Banner, Project } from "@components/";
 import { bannerHome } from "@assets/img";
 import { cx } from "@/utils/cx";
 import { useI18n, type Dictionary } from "@/i18n";
