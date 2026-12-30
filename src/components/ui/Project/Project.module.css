@@ -72,18 +72,41 @@
   text-decoration: underline;
 }
 
-@media screen and (min-width: 768px) and (max-width: 1023px) {
+/* Tablet and mobile: screenshot on top at full width, text below.
+   The row lives on .detail, so that is the element that has to stack. */
+@media screen and (max-width: 1023px) {
   .card {
-    width: 70%;
-    padding-bottom: 20px;
+    width: 80%;
+    min-height: 0;
+  }
+
+  .detail {
+    flex-direction: column;
+  }
+
+  .image img {
+    height: auto;
+  }
+
+  .title,
+  .description {
+    padding-inline: 32px;
   }
 }
 
 @media screen and (max-width: 767px) {
   .card {
     width: 90%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
+  }
+
+  .title,
+  .description {
+    padding-inline: 20px;
+  }
+
+  .buttons {
+    flex-wrap: wrap;
+    gap: 0 26px;
+    padding-inline: 20px;
   }
 }
