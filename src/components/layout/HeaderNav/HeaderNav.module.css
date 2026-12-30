@@ -248,8 +248,21 @@
 }
 
 @media screen and (min-width: 768px) and (max-width: 1023px) {
+  /* Compact, so the links and the language switcher fit beside the logo */
   .header {
+    --header-height: 76px;
+
     width: calc(100% - 2 * var(--header-gap));
+    padding-inline: 20px;
+  }
+
+  .header li {
+    margin-inline: 8px;
+    font-size: 15px;
+  }
+
+  .language {
+    margin-left: 8px;
   }
 }
 
