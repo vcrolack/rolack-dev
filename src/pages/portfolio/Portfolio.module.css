@@ -11,8 +11,18 @@
 .filter {
   margin: 0 15px 0 15px;
   padding: 10px 20px 10px 20px;
+  border: 0;
   border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .filter.active {
@@ -35,6 +45,12 @@
 @media screen and (max-width: 767px) {
   .filters {
     justify-content: flex-start;
-    overflow: scroll;
+    padding-inline: 16px;
+    overflow-x: auto;
+  }
+
+  .filter {
+    margin: 0 4px;
+    padding: 10px 14px;
   }
 }

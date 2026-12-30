@@ -1,10 +1,9 @@
-import { Banner, ButtonLink } from "@components/";
+import { Banner, ButtonLink, Spaced } from "@components/";
 import { bannerHome, victor } from "@assets/img";
 import { Technologies } from "./technologies/Technologies";
 import { Experience } from "./experience/Experience";
 import { INTRO, RESUME } from "./intro";
 import { useI18n } from "@/i18n";
-import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Home.module.css";
 
 export const Home = () => {
@@ -23,7 +22,7 @@ export const Home = () => {
             </div>
             <div className={styles.aboutMe}>
               <div className={styles.info}>
-                <h2 className={styles.welcome}>{letterSpaced(t.home.welcome)}</h2>
+                <h2 className={styles.welcome}><Spaced>{t.home.welcome}</Spaced></h2>
                 <h2 className={styles.subtitle}>
                   {intro.greeting} <strong>Víctor Rolack</strong>,<br />
                   <strong>{intro.role}</strong>

@@ -58,6 +58,11 @@ export const en = {
     showDetails: "Show details",
     hideDetails: "Hide details",
     current: "current",
+    carousel: {
+      previous: "Previous experience",
+      next: "Next experience",
+      show: (company: string) => `Show ${company}`,
+    },
     card: {
       position: "Position",
       jobDescription: "Job description",
@@ -68,6 +73,7 @@ export const en = {
   },
   portfolio: {
     title: "Portfolio",
+    filtersLabel: "Filter projects by area",
     filters: {
       all: "All",
       frontend: "Front-end",

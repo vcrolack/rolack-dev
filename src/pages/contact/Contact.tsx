@@ -9,10 +9,10 @@ import {
   Textarea,
   Loader,
   Message,
+  Spaced,
 } from "@components/";
 import { bannerHome } from "@assets/img";
 import { useI18n } from "@/i18n";
-import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Contact.module.css";
 
 const initialForm: Form = {
@@ -51,7 +51,9 @@ export const Contact = () => {
         <div className="section-title">
           <h1>
             {contact.heading} <br />{" "}
-            <strong>{letterSpaced(contact.title)}</strong>
+            <strong>
+              <Spaced>{contact.title}</Spaced>
+            </strong>
           </h1>
         </div>
         <div className={styles.card}>

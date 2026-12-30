@@ -73,3 +73,46 @@ export {
   Wordpress,
   Ubuntu,
 };
+
+/** Display name of each logo, for alt text: the data holds only logo URLs. */
+const TECH_NAMES = new Map<string, string>([
+  [TypeScript, "TypeScript"],
+  [Sass, "Sass"],
+  [ReactLogo, "React"],
+  [Redux, "Redux"],
+  [Angular, "Angular"],
+  [Bootstrap, "Bootstrap"],
+  [Python, "Python"],
+  [MySQL, "MySQL"],
+  [SQLServer, "SQL Server"],
+  [NodeJS, "Node.js"],
+  [Html5, "HTML5"],
+  [Css, "CSS"],
+  [JavaScript, "JavaScript"],
+  [Tailwind, "Tailwind CSS"],
+  [NestJS, "NestJS"],
+  [ExpressJS, "Express"],
+  [FastAPI, "FastAPI"],
+  [SocketIO, "Socket.IO"],
+  [PostgreSQL, "PostgreSQL"],
+  [MongoDB, "MongoDB"],
+  [GraphQL, "GraphQL"],
+  [Docker, "Docker"],
+  [Firebase, "Firebase"],
+  [AWS, "AWS"],
+  [VSCode, "Visual Studio Code"],
+  [Postman, "Postman"],
+  [Figma, "Figma"],
+  [Jira, "Jira"],
+  [Git, "Git"],
+  [Zod, "Zod"],
+  [DiscordJS, "discord.js"],
+  [Gcp, "Google Cloud"],
+  [TanStack, "TanStack"],
+  [Swift, "Swift"],
+  [Wordpress, "WordPress"],
+  [Ubuntu, "Ubuntu"],
+]);
+
+/** Name of the technology a logo URL shows, such as "React". */
+export const techName = (logo: string) => TECH_NAMES.get(logo) ?? "";

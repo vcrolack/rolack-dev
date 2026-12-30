@@ -14,6 +14,7 @@ export * from "./ui/BulletController/BulletController";
 export * from "./ui/Loader/Loader";
 export * from "./ui/Message/Message";
 export * from "./ui/Project/Project";
+export * from "./ui/Spaced/Spaced";
 export * from "./ui/StackLogo/StackLogo";
 export * from "./ui/Text/Text";
 export * from "./ui/Title/Title";
