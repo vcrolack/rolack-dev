@@ -5,8 +5,6 @@ import {
   Bootstrap,
   Angular,
   Redux,
-  Dart,
-  Flutter,
   Html5,
   Css,
   JavaScript,
@@ -37,8 +35,6 @@ export const Frontend = () => {
     { logo: Bootstrap, page: "https://getbootstrap.com/" },
     { logo: Tailwind, page: "https://v2.tailwindcss.com/" },
     { logo: Redux, page: "https://redux.js.org/" },
-    { logo: Dart, page: "https://dart.dev/" },
-    { logo: Flutter, page: "https://flutter.dev/" },
     { logo: Swift, page: "https://developer.apple.com/swift/" },
   ];
 

@@ -58,9 +58,13 @@ export const en = {
     deployedSite: "deployed site",
     sourceCode: "View source code",
     imageAlt: (project: string) => `Screenshot of ${project}`,
-  },
-  services: {
-    title: "Services",
+    caseStudy: {
+      eyebrow: "Case study",
+      challenge: "The challenge",
+      approach: "What I did",
+      outcome: "The outcome",
+      technologies: "Technologies",
+    },
   },
   contact: {
     heading: "Do you have a project in mind?",

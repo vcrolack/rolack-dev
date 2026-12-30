@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Title, BulletController } from "@components/";
-import { experienceData, ExperienceCard } from ".";
+import { EXPERIENCE } from "../../experience/data/experience.data";
+import { ExperienceCard } from "./ExperienceCard";
 import { useI18n } from "@/i18n";
 import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Experience.module.css";
@@ -41,10 +42,10 @@ export const Experience = () => {
       </div>
       <div className={styles.track} ref={containerRef}>
         <div className={styles.cards}>
-          {experienceData.map((experience, index) => (
+          {EXPERIENCE.map((company, index) => (
             <ExperienceCard
-              key={experience.id}
-              experience={experience}
+              key={company.id}
+              company={company}
               isActive={index === activeCard}
               ref={(el) => {
                 cardsRef.current[index] = el;
@@ -54,7 +55,7 @@ export const Experience = () => {
         </div>
       </div>
       <BulletController
-        data={experienceData}
+        data={EXPERIENCE}
         activeCard={activeCard}
         setActiveCard={setActiveCard}
         refs={{ containerRef, cardsRef }}

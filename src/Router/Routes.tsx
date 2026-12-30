@@ -6,7 +6,7 @@ import {
   Outlet,
 } from "react-router";
 
-import { Home, Portfolio, Services, Contact } from "@pages/";
+import { Home, Portfolio, Contact } from "@pages/";
 import { HeaderNav, Footer } from "@components/";
 import {
   DocumentMeta,
@@ -21,7 +21,6 @@ const PAGES = [
   { path: "home", element: <Home /> },
   { path: "portfolio", element: <Portfolio /> },
   { path: "experience", element: <Experience /> },
-  { path: "services", element: <Services /> },
   { path: "contact", element: <Contact /> },
 ];
 

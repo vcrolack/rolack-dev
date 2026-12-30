@@ -4,7 +4,6 @@ import {
   Jira,
   Postman,
   VSCode,
-  XD,
 } from "../../../assets/stackLogos";
 import { StackLogo } from "@components/";
 import { useI18n } from "@/i18n";
@@ -16,7 +15,6 @@ export const Tools = () => {
     { logo: VSCode, page: "https://code.visualstudio.com/" },
     { logo: Postman, page: "https://www.postman.com/" },
     { logo: Figma, page: "https://www.figma.com/" },
-    { logo: XD, page: "https://helpx.adobe.com/es/xd/get-started.html" },
     { logo: Jira, page: "https://www.atlassian.com/software/jira" },
     { logo: Git, page: "https://git-scm.com/" },
   ];

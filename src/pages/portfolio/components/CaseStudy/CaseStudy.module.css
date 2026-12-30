@@ -1,0 +1,102 @@
+/* Featured above the projects, as wide as their cards */
+.caseStudy {
+  composes: surface from "../../../../styles/surface.module.css";
+  width: 80%;
+  margin: 30px auto 50px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 16px 0 6px;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.context {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.summary {
+  max-width: 70ch;
+  margin: 20px 0 30px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Challenge, approach and outcome side by side; the approach is the longest */
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 20px;
+}
+
+.block {
+  composes: inset from "../../../../styles/surface.module.css";
+  padding: 20px;
+}
+
+.block h4 {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 16px;
+}
+
+.block p,
+.block li {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.block ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.tags {
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tag {
+  padding: 4px 12px;
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media screen and (max-width: 1023px) {
+  .caseStudy {
+    width: 90%;
+    padding: 24px;
+  }
+
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

@@ -1,6 +1,5 @@
 import {
   Python,
-  Django,
   MySQL,
   SQLServer,
   NodeJS,
@@ -29,7 +28,6 @@ export const Backend = () => {
     { logo: NestJS, page: "https://nestjs.com/" },
     { logo: Python, page: "https://www.python.org/" },
     { logo: FastAPI, page: "https://fastapi.tiangolo.com/" },
-    { logo: Django, page: "https://www.djangoproject.com/" },
     { logo: MySQL, page: "https://www.mysql.com/" },
     {
       logo: SQLServer,
