@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Title, BulletController } from "@components/";
+import { Title, BulletController, Spaced } from "@components/";
 import { EXPERIENCE } from "../../experience/data/experience.data";
 import { ExperienceCard } from "./ExperienceCard";
 import { useI18n } from "@/i18n";
-import { letterSpaced } from "@/utils/letterSpaced";
 import styles from "./Experience.module.css";
+
+const BULLETS = EXPERIENCE.map(({ id, company }) => ({ id, label: company }));
 
 export const Experience = () => {
   const { t } = useI18n();
@@ -38,7 +39,7 @@ export const Experience = () => {
   return (
     <section id="experience" className={styles.experience}>
       <div className="section-title">
-        <Title text={letterSpaced(t.experience.title)} />
+        <Title text={<Spaced>{t.experience.title}</Spaced>} />
       </div>
       <div className={styles.track} ref={containerRef}>
         <div className={styles.cards}>
@@ -55,10 +56,10 @@ export const Experience = () => {
         </div>
       </div>
       <BulletController
-        data={EXPERIENCE}
+        data={BULLETS}
         activeCard={activeCard}
         setActiveCard={setActiveCard}
-        refs={{ containerRef, cardsRef }}
+        labels={t.experience.carousel}
       />
     </section>
   );

@@ -54,6 +54,11 @@ export const es: Dictionary = {
     showDetails: "Ver detalles",
     hideDetails: "Ocultar detalles",
     current: "presente",
+    carousel: {
+      previous: "Experiencia anterior",
+      next: "Siguiente experiencia",
+      show: (company: string) => `Ver ${company}`,
+    },
     card: {
       position: "Cargo",
       jobDescription: "Descripción",
@@ -64,6 +69,7 @@ export const es: Dictionary = {
   },
   portfolio: {
     title: "Portafolio",
+    filtersLabel: "Filtrar proyectos por área",
     filters: {
       all: "Todos",
       frontend: "Front-end",

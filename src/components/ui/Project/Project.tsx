@@ -33,7 +33,7 @@ export const Project: React.FC<ProjectProps> = ({
         </div>
         <div className={styles.info}>
           <div className={styles.title}>
-            <Title text={name} />
+            <Title as="h3" text={name} />
           </div>
           <div className={styles.description}>
             <Text text={description} />

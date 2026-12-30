@@ -6,73 +6,71 @@ import {
   faCircleDot,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { cx } from "@/utils/cx";
 import styles from "./BulletController.module.css";
 
 interface BulletControllerProps {
-  data: Array<{ id: React.Key }>;
+  /** One entry per card; label names it for screen readers. */
+  data: Array<{ id: React.Key; label: string }>;
   activeCard: number;
   setActiveCard: React.Dispatch<React.SetStateAction<number>>;
-  refs: {
-    containerRef: React.RefObject<HTMLDivElement | null>;
-    cardsRef: React.RefObject<(HTMLDivElement | null)[]>;
+  labels: {
+    previous: string;
+    next: string;
+    show: (label: string) => string;
   };
 }
 
+/** Arrows and bullets of a carousel: move one card, or jump to any card. */
 export const BulletController: React.FC<BulletControllerProps> = ({
   data,
   activeCard,
   setActiveCard,
-  refs,
+  labels,
 }) => {
-  const { containerRef, cardsRef } = refs;
-
-  const handleNext = () => {
-    const nextIndex = (activeCard + 1) % data.length;
-    setActiveCard(nextIndex);
-
-    const card = cardsRef.current?.[nextIndex];
-    const container = containerRef.current;
-    if (card && container) {
-      const scrollPosition =
-        card.offsetLeft - container.offsetWidth / 2 + card.offsetWidth / 2;
-      container.scrollLeft = scrollPosition;
-    }
-  };
-
-  const handlePrev = () => {
-    setActiveCard(
-      (prevActiveCard) => (prevActiveCard - 1 + data.length) % data.length
-    );
-  };
+  const move = (step: number) =>
+    setActiveCard((active) => (active + step + data.length) % data.length);
 
   return (
     <div className={styles.controller}>
-      <div className={styles.arrow}>
-        <FontAwesomeIcon
-          size="5x"
-          icon={faChevronLeft}
-          onClick={handlePrev}
-        />
-      </div>
+      <button
+        type="button"
+        className={styles.arrow}
+        aria-label={labels.previous}
+        onClick={() => move(-1)}
+      >
+        <FontAwesomeIcon size="5x" icon={faChevronLeft} />
+      </button>
 
       <div className={styles.bullets}>
-        {data.map((experience, index) => (
-          <FontAwesomeIcon
-            key={experience.id}
-            size="2x"
-            icon={index === activeCard ? faCircleDot : faCircle}
-            className={index === activeCard ? styles.active : undefined}
-          />
-        ))}
+        {data.map(({ id, label }, index) => {
+          const isActive = index === activeCard;
+          return (
+            <button
+              key={id}
+              type="button"
+              className={cx(styles.bullet, isActive && styles.active)}
+              aria-label={labels.show(label)}
+              aria-current={isActive}
+              onClick={() => setActiveCard(index)}
+            >
+              <FontAwesomeIcon
+                size="2x"
+                icon={isActive ? faCircleDot : faCircle}
+              />
+            </button>
+          );
+        })}
       </div>
 
-      <div className={styles.arrow}>
-        <FontAwesomeIcon
-          size="5x"
-          icon={faChevronRight}
-          onClick={handleNext}
-        />
-      </div>
+      <button
+        type="button"
+        className={styles.arrow}
+        aria-label={labels.next}
+        onClick={() => move(1)}
+      >
+        <FontAwesomeIcon size="5x" icon={faChevronRight} />
+      </button>
     </div>
   );
 };

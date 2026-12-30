@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Banner, Project } from "@components/";
+import { Banner, Project, Spaced } from "@components/";
 import { bannerHome } from "@assets/img";
 import { cx } from "@/utils/cx";
 import { useI18n, type Dictionary } from "@/i18n";
-import { letterSpaced } from "@/utils/letterSpaced";
 import { projects, areas as filters, AreaKey } from "./projects";
 import { CaseStudy } from "./components/CaseStudy/CaseStudy";
 import styles from "./Portfolio.module.css";
@@ -29,17 +28,25 @@ export const Portfolio = () => {
     <div className="page">
       <Banner image={bannerHome} />
       <div className={styles.header}>
-        <h2>{letterSpaced(t.portfolio.title)}</h2>
+        <h2>
+          <Spaced>{t.portfolio.title}</Spaced>
+        </h2>
         <CaseStudy />
-        <div className={styles.filters}>
+        <div
+          className={styles.filters}
+          role="group"
+          aria-label={t.portfolio.filtersLabel}
+        >
           {FILTER_BUTTONS.map(({ filter, label }) => (
-            <p
+            <button
               key={filter}
+              type="button"
+              aria-pressed={activeFilter === filter}
               onClick={() => setActiveFilter(filter)}
               className={cx(styles.filter, activeFilter === filter && styles.active)}
             >
               {t.portfolio.filters[label]}
-            </p>
+            </button>
           ))}
         </div>
       </div>

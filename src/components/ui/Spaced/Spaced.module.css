@@ -1,0 +1,9 @@
+.spaced {
+  --spaced-gap: 0.35em;
+
+  text-transform: uppercase;
+  letter-spacing: var(--spaced-gap);
+  /* letter-spacing also follows the last letter: pull it back so centered
+     titles stay centered */
+  margin-right: calc(-1 * var(--spaced-gap));
+}

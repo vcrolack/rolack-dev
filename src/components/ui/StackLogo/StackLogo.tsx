@@ -1,4 +1,5 @@
 import React from "react";
+import { techName } from "../../../assets/stackLogos";
 import styles from "./StackLogo.module.css";
 
 interface StackLogoProps {
@@ -18,10 +19,10 @@ export const StackLogo: React.FC<StackLogoProps> = ({
     <div className={styles.logo} style={{ width, height }}>
       {page ? (
         <a rel="noopener noreferrer" target="_blank" href={page}>
-          <img src={logo} alt="It's a logo." />
+          <img src={logo} alt={techName(logo)} />
         </a>
       ) : (
-        <img src={logo} alt="It's a logo." />
+        <img src={logo} alt={techName(logo)} />
       )}
     </div>
   );

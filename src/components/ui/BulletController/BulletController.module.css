@@ -4,11 +4,15 @@
   justify-content: space-between;
 }
 
-.arrow {
+.arrow,
+.bullet {
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
-.arrow svg {
+.arrow {
   color: var(--color-accent);
 }
 
@@ -17,11 +21,18 @@
   align-items: center;
 }
 
-.bullets svg {
+.bullet {
   margin: 0 10px 0 10px;
   color: var(--color-surface);
 }
 
-.bullets .active {
+.bullet.active {
   color: var(--color-accent);
+}
+
+.arrow:focus-visible,
+.bullet:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
