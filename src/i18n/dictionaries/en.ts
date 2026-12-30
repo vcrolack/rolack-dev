@@ -4,10 +4,29 @@
  * Strings that need a value are functions, so each language can place it.
  */
 export const en = {
+  /** Head of each page: browser tab, search results and link previews. */
   meta: {
     title: "Rolack Dev | Víctor Rolack, Senior Full Stack Developer",
     description:
       "Portfolio of Víctor Rolack, Senior Full Stack Developer: experience, projects and contact.",
+    imageAlt: "Víctor Rolack, Senior Full Stack Developer, on Rolack Dev",
+    pages: {
+      experience: {
+        title: "Experience | Rolack Dev",
+        description:
+          "Work experience of Víctor Rolack, Senior Full Stack Developer: his roles, what he did in each one and the technologies he used.",
+      },
+      portfolio: {
+        title: "Portfolio | Rolack Dev",
+        description:
+          "Case study and projects by Víctor Rolack: from a single frontend to independent microfrontends, plus personal projects with their source code.",
+      },
+      contact: {
+        title: "Contact | Rolack Dev",
+        description:
+          "Get in touch with Víctor Rolack, Senior Full Stack Developer, about job opportunities or projects.",
+      },
+    },
   },
   nav: {
     home: "Home",
