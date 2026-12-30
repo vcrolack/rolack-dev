@@ -33,7 +33,7 @@ export const Backend = () => {
     { logo: MySQL, page: "https://www.mysql.com/" },
     {
       logo: SQLServer,
-      page: "microsoft.com/en-us/sql-server/sql-server-downloads",
+      page: "https://www.microsoft.com/en-us/sql-server/sql-server-downloads",
     },
     { logo: PostgreSQL, page: "https://www.postgresql.org/" },
     { logo: MongoDB, page: "https://www.mongodb.com/" },
