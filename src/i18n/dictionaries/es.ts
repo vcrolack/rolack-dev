@@ -5,6 +5,24 @@ export const es: Dictionary = {
     title: "Rolack Dev | Víctor Rolack, Desarrollador Full Stack Senior",
     description:
       "Portafolio de Víctor Rolack, Desarrollador Full Stack Senior: experiencia, proyectos y contacto.",
+    imageAlt: "Víctor Rolack, Desarrollador Full Stack Senior, en Rolack Dev",
+    pages: {
+      experience: {
+        title: "Experiencia | Rolack Dev",
+        description:
+          "Experiencia laboral de Víctor Rolack, Desarrollador Full Stack Senior: sus cargos, lo que hizo en cada uno y las tecnologías que usó.",
+      },
+      portfolio: {
+        title: "Portafolio | Rolack Dev",
+        description:
+          "Caso de estudio y proyectos de Víctor Rolack: de un único frontend a microfrontends independientes, además de proyectos personales con su código fuente.",
+      },
+      contact: {
+        title: "Contacto | Rolack Dev",
+        description:
+          "Contacta a Víctor Rolack, Desarrollador Full Stack Senior, por oportunidades laborales o proyectos.",
+      },
+    },
   },
   nav: {
     home: "Inicio",

@@ -1,8 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+import { socialPreviews } from "./vite/socialPreviews";
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), socialPreviews()],
   build: {
     sourcemap: false,
     rolldownOptions: {
