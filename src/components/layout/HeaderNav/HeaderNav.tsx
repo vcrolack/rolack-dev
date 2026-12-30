@@ -1,5 +1,5 @@
 import { Fragment, useState, type CSSProperties } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import logo from "@assets/img/nav-logo/logo-buenoo.svg";
 
 import { useScreenSize } from "@hooks/useScreenSize";

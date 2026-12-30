@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 import { DEFAULT_LANG, LANGS, localizePath, stripLangPrefix } from "./config";
 import { useI18n } from "./useI18n";

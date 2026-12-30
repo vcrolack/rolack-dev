@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Banner, Project } from "@components/";
 import { bannerHome } from "@assets/img";
 import { cx } from "@/utils/cx";
 import { useI18n, type Dictionary } from "@/i18n";
 import { letterSpaced } from "@/utils/letterSpaced";
-import { projects, areas as filters, AreaKey, Projects } from "./projects";
+import { projects, areas as filters, AreaKey } from "./projects";
 import styles from "./Portfolio.module.css";
 
 const FILTER_BUTTONS: {
@@ -20,15 +20,9 @@ const FILTER_BUTTONS: {
 export const Portfolio = () => {
   const { t, localize } = useI18n();
   const [activeFilter, setActiveFilter] = useState<AreaKey>(filters.All);
-  const [projectsFiltered, setProjectsFiltered] =
-    useState<Projects[]>(projects);
-
-  useEffect(() => {
-    const filtered = projects.filter(
-      (project) => project.area === activeFilter || activeFilter === filters.All
-    );
-    setProjectsFiltered(filtered);
-  }, [activeFilter]);
+  const projectsFiltered = projects.filter(
+    (project) => project.area === activeFilter || activeFilter === filters.All,
+  );
 
   return (
     <div className="page">

@@ -1,7 +1,4 @@
-import axios from "axios";
-import fileDownload from "js-file-download";
-
-import { Banner, Button } from "@components/";
+import { Banner, ButtonLink } from "@components/";
 import { bannerHome, victor } from "@assets/img";
 import { Technologies } from "./technologies/Technologies";
 import { Experience } from "./experience/Experience";
@@ -14,16 +11,6 @@ export const Home = () => {
   const { t, localize } = useI18n();
   const intro = localize(INTRO);
   const resume = localize(RESUME);
-
-  const handleDownload = (url: string, filename: string) => {
-    axios
-      .get(url, {
-        responseType: "blob",
-      })
-      .then((res) => {
-        fileDownload(res.data, filename);
-      });
-  };
 
   return (
     <div className="page">
@@ -47,13 +34,9 @@ export const Home = () => {
                   </p>
                 ))}
                 <div className={styles.resume}>
-                  <Button
-                    onClick={() =>
-                      handleDownload(resume.url, resume.filename)
-                    }
-                  >
+                  <ButtonLink href={resume.url} download={resume.filename}>
                     {t.home.resume}
-                  </Button>
+                  </ButtonLink>
                 </div>
               </div>
             </div>

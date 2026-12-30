@@ -46,7 +46,9 @@ export const Experience = () => {
               key={experience.id}
               experience={experience}
               isActive={index === activeCard}
-              ref={(el) => (cardsRef.current[index] = el)}
+              ref={(el) => {
+                cardsRef.current[index] = el;
+              }}
             />
           ))}
         </div>

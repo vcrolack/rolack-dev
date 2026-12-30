@@ -4,7 +4,7 @@ import {
   BrowserRouter,
   Navigate,
   Outlet,
-} from "react-router-dom";
+} from "react-router";
 
 import { Home, Portfolio, Services, Contact } from "@pages/";
 import { HeaderNav, Footer } from "@components/";

@@ -70,7 +70,7 @@ export const useForm = (
         import.meta.env.VITE_EMAIL_SERVICE!,
         import.meta.env.VITE_TEMPLATE_ID!,
         formElement,
-        import.meta.env.VITE_PUBLIC_KEY!,
+        { publicKey: import.meta.env.VITE_PUBLIC_KEY! },
       )
       .then(
         () => {
