@@ -19,10 +19,10 @@ export const StackLogo: React.FC<StackLogoProps> = ({
     <div className={styles.logo} style={{ width, height }}>
       {page ? (
         <a rel="noopener noreferrer" target="_blank" href={page}>
-          <img src={logo} alt={techName(logo)} />
+          <img src={logo} alt={techName(logo)} loading="lazy" decoding="async" />
         </a>
       ) : (
-        <img src={logo} alt={techName(logo)} />
+        <img src={logo} alt={techName(logo)} loading="lazy" decoding="async" />
       )}
     </div>
   );

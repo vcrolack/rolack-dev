@@ -1,18 +1,18 @@
-import victor from "./I.jpeg";
-import bannerHome from "./banner/banner-home.jpg";
+import victor from "./I.webp";
+import bannerHome from "./banner/banner-home.webp";
 import logo from "./nav-logo/logo-buenoo.svg";
 
 // PROJECTS
-import freeMoviesHd from "./projects/free_movies_hd.png";
-import cesfamBackendHd from "./projects/cesfam_backend_hd.png";
-import rolachin from "./projects/rolachin.png";
-import ayudaPeluda from "./projects/ayuda_peluda.png";
-import hdyf from "./projects/hdyf.png";
+import freeMoviesHd from "./projects/free_movies_hd.webp";
+import cesfamBackendHd from "./projects/cesfam_backend_hd.webp";
+import rolachin from "./projects/rolachin.webp";
+import ayudaPeluda from "./projects/ayuda_peluda.webp";
+import hdyf from "./projects/hdyf.webp";
 
 // WORKPLACES
-import Tyne from "./workplaces/Tyne.jpeg";
-import FTC from "./workplaces/FTC.png";
-import Amaris from "./workplaces/Amaris.jpg";
+import Tyne from "./workplaces/Tyne.webp";
+import FTC from "./workplaces/FTC.webp";
+import Amaris from "./workplaces/Amaris.webp";
 
 export {
   bannerHome,

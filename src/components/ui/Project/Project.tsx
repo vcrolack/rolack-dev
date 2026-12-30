@@ -29,7 +29,12 @@ export const Project: React.FC<ProjectProps> = ({
     <div className={styles.card}>
       <div id="container-detail-project-card" className={styles.detail}>
         <div className={styles.image}>
-          <img src={img} alt={t.portfolio.imageAlt(name)} />
+          <img
+            src={img}
+            alt={t.portfolio.imageAlt(name)}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className={styles.info}>
           <div className={styles.title}>

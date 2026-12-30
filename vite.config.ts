@@ -1,7 +1,8 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-import { socialPreviews } from "./vite/socialPreviews";
+import { socialPreviews } from "./vite/socialPreviews.ts";
 
 export default defineConfig({
   plugins: [react(), socialPreviews()],
@@ -20,6 +21,9 @@ export default defineConfig({
         },
       },
     },
+  },
+  test: {
+    environment: "jsdom",
   },
   resolve: {
     alias: {

@@ -1,6 +1,6 @@
 import type { Plugin } from "vite";
 
-import { LANGS, localizePath } from "../src/i18n/config";
+import { LANGS, localizePath } from "../src/i18n/config.ts";
 import {
   META_PATHS,
   OG_IMAGE,
@@ -8,7 +8,7 @@ import {
   SITE_URL,
   pageMeta,
   type PageMeta,
-} from "../src/i18n/meta";
+} from "../src/i18n/meta.ts";
 
 /*
  * Link previews (LinkedIn, WhatsApp, Slack...) come from the HTML the server
@@ -72,7 +72,7 @@ const headTags = (meta: PageMeta, origin: string) => {
 };
 
 /** The built index.html with the head of one page in one language. */
-const renderPage = (html: string, meta: PageMeta, origin: string) => {
+export const renderPage = (html: string, meta: PageMeta, origin: string) => {
   const tags = headTags(meta, origin)
     .map((tag) => `    ${tag}\n`)
     .join("");
@@ -84,7 +84,7 @@ const renderPage = (html: string, meta: PageMeta, origin: string) => {
 };
 
 /** File of a URL path: "/" → index.html, "/es/portfolio" → es/portfolio.html. */
-const fileOf = (urlPath: string) =>
+export const fileOf = (urlPath: string) =>
   urlPath === "/" ? "index.html" : `${urlPath.slice(1)}.html`;
 
 export const socialPreviews = (): Plugin => ({

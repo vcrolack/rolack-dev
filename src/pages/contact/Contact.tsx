@@ -31,6 +31,7 @@ export const Contact = () => {
     response,
     messageResponse,
     isCaptchaValid,
+    captchaRef,
     handleChange,
     handleBlur,
     handleSubmit,
@@ -104,6 +105,7 @@ export const Contact = () => {
             <div className={styles.actions}>
               <div className={styles.recaptcha}>
                 <ReCAPTCHA
+                  ref={captchaRef}
                   sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                   theme="dark"
                   onChange={(token: string | null) =>

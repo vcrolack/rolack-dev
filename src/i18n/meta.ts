@@ -4,16 +4,17 @@ import {
   localizePath,
   stripLangPrefix,
   type Lang,
-} from "./config";
-import { en, type Dictionary } from "./dictionaries/en";
-import { es } from "./dictionaries/es";
+} from "./config.ts";
+import { en, type Dictionary } from "./dictionaries/en.ts";
+import { es } from "./dictionaries/es.ts";
 
 /*
  * The head of every page, shared by the app (DocumentMeta) and the build,
  * which writes it into a static HTML file per route for link previews:
  * LinkedIn, WhatsApp and the like read the HTML and never run JavaScript.
  * Keep this module free of browser APIs and path aliases, since the Vite
- * config imports it.
+ * config imports it, and keep the file extensions on its imports: Vite's
+ * native config loader, its planned default, needs them.
  */
 
 /** Production origin: canonical URLs always point here. */
