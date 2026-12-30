@@ -18,6 +18,8 @@ export function CompanyCard({ company }: { company: CompanyExperience }) {
             src={logoUrl}
             alt={t.experience.logoAlt(companyName)}
             className={styles.logo}
+            loading="lazy"
+            decoding="async"
           />
         )}
         <div>
