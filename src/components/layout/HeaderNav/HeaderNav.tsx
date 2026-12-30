@@ -5,7 +5,7 @@ import logo from "@assets/img/nav-logo/logo-buenoo.svg";
 import { useScreenSize } from "@hooks/useScreenSize";
 import { useI18n, type Dictionary } from "@/i18n";
 import { cx } from "@/utils/cx";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { LanguageSwitcher } from "../LanguageSwitcher/LanguageSwitcher";
 import styles from "./HeaderNav.module.css";
 
 const LINKS: { path: string; label: keyof Dictionary["nav"] }[] = [

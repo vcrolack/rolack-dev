@@ -1,5 +1,5 @@
 .service {
-  composes: surface from "../styles/surface.module.css";
+  composes: surface from "../../../styles/surface.module.css";
   width: 80%;
   height: auto;
   display: flex;
