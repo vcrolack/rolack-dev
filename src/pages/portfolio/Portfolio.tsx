@@ -4,6 +4,7 @@ import { bannerHome } from "@assets/img";
 import { cx } from "@/utils/cx";
 import { useI18n, type Dictionary } from "@/i18n";
 import { projects, areas as filters, AreaKey } from "./projects";
+import { CASE_STUDIES } from "./caseStudy";
 import { CaseStudy } from "./components/CaseStudy/CaseStudy";
 import styles from "./Portfolio.module.css";
 
@@ -31,7 +32,9 @@ export const Portfolio = () => {
         <h2>
           <Spaced>{t.portfolio.title}</Spaced>
         </h2>
-        <CaseStudy />
+        {CASE_STUDIES.map((study) => (
+          <CaseStudy key={study.id} study={study} />
+        ))}
         <div
           className={styles.filters}
           role="group"
