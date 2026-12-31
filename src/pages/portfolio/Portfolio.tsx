@@ -61,6 +61,7 @@ export const Portfolio = () => {
               img={project.img}
               stack={project.stack}
               urlDeployed={project.urlDeployed ? project.urlDeployed : ""}
+              inProgress={project.inProgress}
             />
           );
         })}
