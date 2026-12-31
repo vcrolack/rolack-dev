@@ -2,7 +2,7 @@ import {
   ayudaPeluda,
   booktracker,
   cesfamBackendHd,
-  freeMoviesHd,
+  myCart,
   hdyf,
   rolachin,
 } from "../../assets/img";
@@ -21,6 +21,8 @@ import {
   Firebase,
   TanStack,
   Swift,
+  Angular,
+  Sass,
 } from "../../assets/stackLogos";
 import type { Localized } from "@/i18n";
 
@@ -60,6 +62,18 @@ export const projects: Projects[] = [
     stack: [Swift],
   },
   {
+    name: "My Cart",
+    area: areas.Frontend,
+    description: {
+      en: "A shopping cart for the supermarket. I built it because I was tired of adding up prices on a calculator with no context of what I was buying. You add each item with its name, quantity and price, and it keeps a running total. If you make the list at home, you can tick off items as they go into the cart. It works in desktop and mobile browsers, and it's a progressive web app (PWA), so you can install it on your phone, where it works best. Built with Angular and TypeScript.",
+      es: "Un carrito de compras para el supermercado. Lo hice porque me cansé de ir sumando precios en la calculadora sin contexto de lo que estaba comprando. Agregas cada artículo con su nombre, cantidad y precio, y va sumando el total. Si armas la lista en casa, puedes ir marcando los artículos a medida que los echas al carro. Funciona en el navegador del computador y del celular, y es una app web progresiva (PWA), así que puedes instalarla en tu celular, donde funciona mejor. Construida con Angular y TypeScript.",
+    },
+    img: myCart,
+    githubUrl: "https://github.com/vcrolack/cart-cheap",
+    urlDeployed: "https://cart-cheap.netlify.app",
+    stack: [Angular, TypeScript, Sass],
+  },
+  {
     name: "How do you feel?",
     area: areas.Frontend,
     description: {
@@ -81,17 +95,6 @@ export const projects: Projects[] = [
     img: rolachin,
     githubUrl: "https://github.com/vcrolack/rolachin",
     stack: [TypeScript, NodeJS, DiscordJS],
-  },
-  {
-    name: "Free Movies",
-    area: areas.Frontend,
-    description: {
-      en: "It's a simple project built with React to practice state management. You can create a list of movies with their descriptions, and all of them are saved in local storage.",
-      es: "Es un proyecto simple construido con React para practicar el manejo de estado. Puedes crear una lista de películas con su descripción, y todas se guardan en el local storage.",
-    },
-    img: freeMoviesHd,
-    githubUrl: "https://github.com/vcrolack/Free-movies",
-    stack: [ReactLogo],
   },
   {
     name: "Cesfam backend",

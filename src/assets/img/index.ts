@@ -3,7 +3,7 @@ import bannerHome from "./banner/banner-home.webp";
 import logo from "./nav-logo/logo-buenoo.svg";
 
 // PROJECTS
-import freeMoviesHd from "./projects/free_movies_hd.webp";
+import myCart from "./projects/my_cart.webp";
 import cesfamBackendHd from "./projects/cesfam_backend_hd.webp";
 import rolachin from "./projects/rolachin.webp";
 import ayudaPeluda from "./projects/ayuda_peluda.webp";
@@ -22,7 +22,7 @@ export {
   Tyne,
   FTC,
   Amaris,
-  freeMoviesHd,
+  myCart,
   cesfamBackendHd,
   rolachin,
   ayudaPeluda,
