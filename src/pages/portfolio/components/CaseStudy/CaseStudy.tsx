@@ -1,17 +1,22 @@
 import { useI18n } from "@/i18n";
-import { CASE_STUDY, CASE_STUDY_TAGS } from "../../caseStudy";
+import type { CaseStudyEntry } from "../../caseStudy";
 import styles from "./CaseStudy.module.css";
 
-/** The featured case study at the top of the portfolio. */
-export const CaseStudy = () => {
+/** One case study at the top of the portfolio. */
+export const CaseStudy = ({
+  study: { id, tags, content },
+}: {
+  study: CaseStudyEntry;
+}) => {
   const { t, localize } = useI18n();
   const labels = t.portfolio.caseStudy;
-  const study = localize(CASE_STUDY);
+  const study = localize(content);
+  const titleId = `case-study-${id}`;
 
   return (
-    <article className={styles.caseStudy} aria-labelledby="case-study-title">
+    <article className={styles.caseStudy} aria-labelledby={titleId}>
       <span className={styles.eyebrow}>{labels.eyebrow}</span>
-      <h3 id="case-study-title" className={styles.title}>
+      <h3 id={titleId} className={styles.title}>
         {study.title}
       </h3>
       <p className={styles.context}>{study.context}</p>
@@ -41,7 +46,7 @@ export const CaseStudy = () => {
       </div>
 
       <ul className={styles.tags} aria-label={labels.technologies}>
-        {CASE_STUDY_TAGS.map((tag) => (
+        {tags.map((tag) => (
           <li key={tag} className={styles.tag}>
             {tag}
           </li>
