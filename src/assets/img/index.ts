@@ -8,6 +8,7 @@ import cesfamBackendHd from "./projects/cesfam_backend_hd.webp";
 import rolachin from "./projects/rolachin.webp";
 import ayudaPeluda from "./projects/ayuda_peluda.webp";
 import hdyf from "./projects/hdyf.webp";
+import booktracker from "./projects/booktracker.webp";
 
 // WORKPLACES
 import Tyne from "./workplaces/Tyne.webp";
@@ -26,4 +27,5 @@ export {
   rolachin,
   ayudaPeluda,
   hdyf,
+  booktracker,
 };

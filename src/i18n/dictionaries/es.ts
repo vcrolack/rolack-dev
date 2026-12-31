@@ -76,6 +76,7 @@ export const es: Dictionary = {
       backend: "Back-end",
       others: "Otros",
     },
+    inProgress: "En desarrollo",
     deployedSite: "ver sitio",
     sourceCode: "Ver código fuente",
     imageAlt: (project) => `Captura de ${project}`,

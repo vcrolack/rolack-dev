@@ -7,12 +7,13 @@ import { useI18n } from "@/i18n";
 import styles from "./Project.module.css";
 
 interface ProjectProps {
-  githubUrl: string;
+  githubUrl?: string;
   name: string;
   description: string;
   img: string;
   stack: string[];
   urlDeployed: string;
+  inProgress?: boolean;
 }
 
 export const Project: React.FC<ProjectProps> = ({
@@ -22,6 +23,7 @@ export const Project: React.FC<ProjectProps> = ({
   img,
   stack,
   urlDeployed,
+  inProgress = false,
 }) => {
   const { t } = useI18n();
 
@@ -38,6 +40,9 @@ export const Project: React.FC<ProjectProps> = ({
         </div>
         <div className={styles.info}>
           <div className={styles.title}>
+            {inProgress && (
+              <span className={styles.badge}>{t.portfolio.inProgress}</span>
+            )}
             <Title as="h3" text={name} />
           </div>
           <div className={styles.description}>
@@ -69,13 +74,15 @@ export const Project: React.FC<ProjectProps> = ({
                 </a>
               )}
 
-              <ButtonLink
-                rel="noopener noreferrer"
-                target="_blank"
-                href={githubUrl}
-              >
-                {t.portfolio.sourceCode}
-              </ButtonLink>
+              {githubUrl && (
+                <ButtonLink
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  href={githubUrl}
+                >
+                  {t.portfolio.sourceCode}
+                </ButtonLink>
+              )}
             </div>
           </section>
         </div>

@@ -1,5 +1,6 @@
 import {
   ayudaPeluda,
+  booktracker,
   cesfamBackendHd,
   freeMoviesHd,
   hdyf,
@@ -19,6 +20,7 @@ import {
   Tailwind,
   Firebase,
   TanStack,
+  Swift,
 } from "../../assets/stackLogos";
 import type { Localized } from "@/i18n";
 
@@ -36,12 +38,27 @@ export interface Projects {
   area: AreaKey;
   description: Localized<string>;
   img: string;
-  githubUrl: string;
+  /** Leave out for a private repository: the card then has no source link. */
+  githubUrl?: string;
   urlDeployed?: string | undefined;
   stack: string[];
+  /** Still being built: the card says so. */
+  inProgress?: boolean;
 }
 
 export const projects: Projects[] = [
+  {
+    name: "BookTracker",
+    area: areas.Others,
+    inProgress: true,
+    description: {
+      en: "An iOS app to organize your reading, track your reading sessions and see stats about them. It finds books through Google Books, so you don't have to enter everything by hand. The idea is a calm place for your reading, away from ads and invasive subscriptions. Built with SwiftUI and SwiftData.",
+      es: "Una app para iOS para organizar tus lecturas, registrar tus sesiones de lectura y ver métricas sobre ellas. Busca los libros en Google Books, así que no tienes que ingresar todo a mano. La idea es tener un lugar tranquilo para tus lecturas, lejos de anuncios y suscripciones invasivas. Construida con SwiftUI y SwiftData.",
+    },
+    img: booktracker,
+    githubUrl: "https://github.com/vcrolack/booktracker",
+    stack: [Swift],
+  },
   {
     name: "How do you feel?",
     area: areas.Frontend,

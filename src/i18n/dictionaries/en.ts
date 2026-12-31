@@ -80,6 +80,7 @@ export const en = {
       backend: "Back-end",
       others: "Others",
     },
+    inProgress: "In progress",
     deployedSite: "deployed site",
     sourceCode: "View source code",
     imageAlt: (project: string) => `Screenshot of ${project}`,
