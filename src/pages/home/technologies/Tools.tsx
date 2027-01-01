@@ -1,6 +1,8 @@
 import {
+  ClaudeCode,
   Figma,
   Git,
+  GitHubCopilot,
   Jira,
   Postman,
   VSCode,
@@ -17,6 +19,8 @@ export const Tools = () => {
     { logo: Figma, page: "https://www.figma.com/" },
     { logo: Jira, page: "https://www.atlassian.com/software/jira" },
     { logo: Git, page: "https://git-scm.com/" },
+    {logo: ClaudeCode, page: "https://claude.com/es/product/claude-code" },
+    { logo: GitHubCopilot, page: "https://github.com/features/copilot"},
   ];
 
   return (

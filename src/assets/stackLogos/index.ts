@@ -34,6 +34,8 @@ import TanStack from "./../../assets/stackLogos/TanStack.svg";
 import Swift from "./../../assets/stackLogos/Swift.svg";
 import Wordpress from "./../../assets/stackLogos/Wordpress.svg";
 import Ubuntu from "./../../assets/stackLogos/Ubuntu.svg";
+import ClaudeCode from "./../../assets/stackLogos/ClaudeCode.svg";
+import GitHubCopilot from "./GitHubCopilot.svg";
 
 export {
   TypeScript,
@@ -72,6 +74,8 @@ export {
   Swift,
   Wordpress,
   Ubuntu,
+  ClaudeCode,
+  GitHubCopilot,
 };
 
 /** Display name of each logo, for alt text: the data holds only logo URLs. */
@@ -112,6 +116,8 @@ const TECH_NAMES = new Map<string, string>([
   [Swift, "Swift"],
   [Wordpress, "WordPress"],
   [Ubuntu, "Ubuntu"],
+  [ClaudeCode, "ClaudeCode"],
+  [GitHubCopilot, "GitHubCopilot"],
 ]);
 
 /** Name of the technology a logo URL shows, such as "React". */
